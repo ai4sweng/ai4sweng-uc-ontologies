@@ -1,839 +1,413 @@
-@prefix : <http://ai4sweng.eu/ontology/uc4#> .
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@base <http://ai4sweng.eu/ontology/uc4> .
+@prefix uc4: <http://ai4sweng.eu/ontology/uc4#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://ai4sweng.eu/ontology/uc4> rdf:type owl:Ontology ;
-                                   rdfs:comment "Unified ontology for UC4: use case, requirements/specifications, EV battery domain, data, AI/ML, TinyML deployment, federated learning, and self-adaptation/debugging." ;
-                                   rdfs:label "AI4SWENG UC4 Ontology – Next-Generation EV Battery Management with TinyML & Federated Learning" .
+<http://ai4sweng.eu/ontology/uc4> a owl:Ontology ;
+    rdfs:label "AI4SWENG UC4 Ontology – Next-Generation EV Battery Management with TinyML & Federated Learning" ;
+    bb:selectsCategory bb:PrivacyConstraint,
+        bb:PrivacyRequirement,
+        bb:ResourceConstraint,
+        bb:SecuritySpecification ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Unified ontology for UC4: use case, requirements/specifications, EV battery domain, data, AI/ML, TinyML deployment, federated learning, and self-adaptation/debugging.",
+        "v2.0.1: imports backbone 1.1.0; adds dcterms:license (CC BY 4.0)."@en,
+        "v2.0.1: refactored from source file 'uc4.ttl' (unversioned WebProtege export (treated as v1)). Schematic (backbone) terms removed from this namespace and imported from bb: instead; references rewritten to bb:. Thematic content unchanged except where noted in ttl_validation.md."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/backbone/1.1.0> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/uc4/2.0.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/uc4/2.0.1> ;
+    owl:versionInfo "2.0.1" .
 
-#################################################################
-#    Object Properties
-#################################################################
+uc4:AccelerationSensor a owl:Class ;
+    rdfs:subClassOf uc4:Sensor .
 
-###  http://ai4sweng.eu/ontology/uc4#aggregatesUpdate
-:aggregatesUpdate rdf:type owl:ObjectProperty ;
-                  rdfs:domain :FederatedCoordinator ;
-                  rdfs:range :ModelUpdate .
+uc4:AnomalyDetectionModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
+uc4:AnomalyDetectionTask a owl:Class ;
+    rdfs:subClassOf uc4:MLTask .
 
-###  http://ai4sweng.eu/ontology/uc4#consistsOf
-:consistsOf rdf:type owl:ObjectProperty ;
-            rdfs:domain :BatterySystem ;
-            rdfs:range :BatteryPack .
+uc4:AutoencoderModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
+uc4:BatteryCell a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#constrainedBy
-:constrainedBy rdf:type owl:ObjectProperty ;
-               rdfs:domain owl:Thing ;
-               rdfs:range :Constraint .
+uc4:BatteryModule a owl:Class .
 
+uc4:CNNModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#consumesDataStream
-:consumesDataStream rdf:type owl:ObjectProperty ;
-                    rdfs:domain :MLPipeline ;
-                    rdfs:range :DataStream .
+uc4:ComputeConstraint a owl:Class ;
+    rdfs:subClassOf bb:ResourceConstraint .
 
+uc4:CurrentSensor a owl:Class ;
+    rdfs:subClassOf uc4:Sensor .
 
-###  http://ai4sweng.eu/ontology/uc4#controlsPipeline
-:controlsPipeline rdf:type owl:ObjectProperty ;
-                  rdfs:domain :SelfAdaptiveController ;
-                  rdfs:range :MLPipeline .
+uc4:DataPrivacySpecialist a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
+uc4:DeploymentRequirement a owl:Class ;
+    rdfs:subClassOf bb:NonFunctionalRequirement .
 
-###  http://ai4sweng.eu/ontology/uc4#deployedOn
-:deployedOn rdf:type owl:ObjectProperty ;
-            rdfs:domain :ModelArtifact ;
-            rdfs:range :TinyMLDevice .
+uc4:DifferentialPrivacyConstraint a owl:Class ;
+    rdfs:subClassOf bb:PrivacyConstraint .
 
+uc4:EVSoftwareEngineer a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-###  http://ai4sweng.eu/ontology/uc4#enforcedAtNode
-:enforcedAtNode rdf:type owl:ObjectProperty ;
-                rdfs:domain :PrivacyConstraint ;
-                rdfs:range :FederatedNode .
+uc4:EdgeGateway a owl:Class ;
+    rdfs:subClassOf uc4:TinyMLDevice .
 
+uc4:EncryptionConstraint a owl:Class ;
+    rdfs:subClassOf bb:PrivacyConstraint .
 
-###  http://ai4sweng.eu/ontology/uc4#generatedFrom
-:generatedFrom rdf:type owl:ObjectProperty ;
-               rdfs:domain :DataStream ;
-               rdfs:range :DataSource .
+uc4:EnergyConstraint a owl:Class ;
+    rdfs:subClassOf bb:ResourceConstraint .
 
+uc4:ExternalAPIDataSource a owl:Class ;
+    rdfs:subClassOf uc4:DataSource .
 
-###  http://ai4sweng.eu/ontology/uc4#hasBMS
-:hasBMS rdf:type owl:ObjectProperty ;
-        rdfs:domain :EVSystem ;
-        rdfs:range :BMS .
+uc4:FederatedTrainingPipeline a owl:Class ;
+    rdfs:subClassOf uc4:MLPipeline .
 
+uc4:GNNModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#hasBatteryState
-:hasBatteryState rdf:type owl:ObjectProperty ;
-                 rdfs:domain :BatterySystem ;
-                 rdfs:range :BatteryState .
+uc4:GraphEdge a owl:Class .
 
+uc4:GraphNode a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#hasBatterySystem
-:hasBatterySystem rdf:type owl:ObjectProperty ;
-                  rdfs:domain :EVSystem ;
-                  rdfs:range :BatterySystem .
+uc4:InferencePipeline a owl:Class ;
+    rdfs:subClassOf uc4:MLPipeline .
 
+uc4:KnowledgeExtractionPipeline a owl:Class ;
+    rdfs:subClassOf uc4:MLPipeline .
 
-###  http://ai4sweng.eu/ontology/uc4#hasDeploymentConfig
-:hasDeploymentConfig rdf:type owl:ObjectProperty ;
-                     rdfs:domain :TinyMLDevice ;
-                     rdfs:range :DeploymentConfiguration .
+uc4:KnowledgeExtractionTask a owl:Class ;
+    rdfs:subClassOf uc4:MLTask .
 
+uc4:LLMModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#hasGoal
-:hasGoal rdf:type owl:ObjectProperty ;
-         rdfs:domain :UseCase ;
-         rdfs:range :Goal .
+uc4:LSTMModel a owl:Class ;
+    rdfs:subClassOf uc4:RNNModel .
 
+uc4:MemoryConstraint a owl:Class ;
+    rdfs:subClassOf bb:ResourceConstraint .
 
-###  http://ai4sweng.eu/ontology/uc4#hasRUL
-:hasRUL rdf:type owl:ObjectProperty ;
-        rdfs:domain :BatteryState ;
-        rdfs:range :RemainingUsefulLife .
+uc4:NoRawDataSharingConstraint a owl:Class ;
+    rdfs:subClassOf bb:PrivacyConstraint .
 
+uc4:OnBoardController a owl:Class ;
+    rdfs:subClassOf uc4:TinyMLDevice .
 
-###  http://ai4sweng.eu/ontology/uc4#hasRequirement
-:hasRequirement rdf:type owl:ObjectProperty ;
-                rdfs:domain :SystemComponent ;
-                rdfs:range :Requirement .
+uc4:OnBoardDataSource a owl:Class ;
+    rdfs:subClassOf uc4:DataSource .
 
+uc4:PrunedModelArtifact a owl:Class ;
+    rdfs:subClassOf uc4:ModelArtifact .
 
-###  http://ai4sweng.eu/ontology/uc4#hasRuntime
-:hasRuntime rdf:type owl:ObjectProperty ;
-            rdfs:domain :TinyMLDevice ;
-            rdfs:range :OnDeviceRuntime .
+uc4:QuantizedModelArtifact a owl:Class ;
+    rdfs:subClassOf uc4:ModelArtifact .
 
+uc4:RULPredictionModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#hasSOC
-:hasSOC rdf:type owl:ObjectProperty ;
-        rdfs:domain :BatteryState ;
-        rdfs:range :StateOfCharge .
+uc4:RULPredictionTask a owl:Class ;
+    rdfs:subClassOf uc4:MLTask .
 
+uc4:RandomForestModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#hasSOH
-:hasSOH rdf:type owl:ObjectProperty ;
-        rdfs:domain :BatteryState ;
-        rdfs:range :StateOfHealth .
+uc4:SafetyRequirement a owl:Class ;
+    rdfs:subClassOf bb:NonFunctionalRequirement .
 
+uc4:SequencePredictionTask a owl:Class ;
+    rdfs:subClassOf uc4:MLTask .
 
-###  http://ai4sweng.eu/ontology/uc4#hasSample
-:hasSample rdf:type owl:ObjectProperty ;
-           rdfs:domain :DataStream ;
-           rdfs:range :DataSample .
+uc4:SoftwareModule a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
 
+uc4:TemperatureSensor a owl:Class ;
+    rdfs:subClassOf uc4:Sensor .
 
-###  http://ai4sweng.eu/ontology/uc4#hasSpecification
-:hasSpecification rdf:type owl:ObjectProperty ;
-                  rdfs:domain :SystemComponent ;
-                  rdfs:range :Specification .
+uc4:TinyMLDeveloper a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
+uc4:TransferLearningModelArtifact a owl:Class ;
+    rdfs:subClassOf uc4:ModelArtifact .
 
-###  http://ai4sweng.eu/ontology/uc4#implementsModel
-:implementsModel rdf:type owl:ObjectProperty ;
-                 rdfs:domain :ModelArtifact ;
-                 rdfs:range :MLModel .
+uc4:UC4 a uc4:UC4_NextGenBatteryManagement,
+        owl:NamedIndividual ;
+    bb:name "UC4 Next-generation EV battery management with TinyML and federated learning" .
 
+uc4:UnstructuredDataSource a owl:Class ;
+    rdfs:subClassOf uc4:DataSource .
 
-###  http://ai4sweng.eu/ontology/uc4#involvesActor
-:involvesActor rdf:type owl:ObjectProperty ;
-               rdfs:domain :UseCase ;
-               rdfs:range :Actor .
+uc4:UnstructuredDocument a owl:Class .
 
+uc4:VoltageSensor a owl:Class ;
+    rdfs:subClassOf uc4:Sensor .
 
-###  http://ai4sweng.eu/ontology/uc4#monitorsMetric
-:monitorsMetric rdf:type owl:ObjectProperty ;
-                rdfs:domain :MonitoringProcess ;
-                rdfs:range :PerformanceMetric .
+uc4:aggregatesUpdate a owl:ObjectProperty ;
+    rdfs:domain uc4:FederatedCoordinator ;
+    rdfs:range uc4:ModelUpdate .
 
+uc4:consistsOf a owl:ObjectProperty ;
+    rdfs:domain uc4:BatterySystem ;
+    rdfs:range uc4:BatteryPack .
 
-###  http://ai4sweng.eu/ontology/uc4#observesComponent
-:observesComponent rdf:type owl:ObjectProperty ;
-                   rdfs:domain :MonitoringProcess ;
-                   rdfs:range :SystemComponent .
+uc4:consumesDataStream a owl:ObjectProperty ;
+    rdfs:domain uc4:MLPipeline ;
+    rdfs:range uc4:DataStream .
 
+uc4:controlsPipeline a owl:ObjectProperty ;
+    rdfs:domain uc4:SelfAdaptiveController ;
+    rdfs:range uc4:MLPipeline .
 
-###  http://ai4sweng.eu/ontology/uc4#optimizesHyperparameters
-:optimizesHyperparameters rdf:type owl:ObjectProperty ;
-                          rdfs:domain :BayesianOptimizationProcess ;
-                          rdfs:range :HyperparameterConfiguration .
+uc4:deployedOn a owl:ObjectProperty ;
+    rdfs:domain uc4:ModelArtifact ;
+    rdfs:range uc4:TinyMLDevice .
 
+uc4:enforcedAtNode a owl:ObjectProperty ;
+    rdfs:domain bb:PrivacyConstraint ;
+    rdfs:range uc4:FederatedNode .
 
-###  http://ai4sweng.eu/ontology/uc4#orchestrates
-:orchestrates rdf:type owl:ObjectProperty ;
-              rdfs:domain :FederatedCoordinator ;
-              rdfs:range :FederatedRound .
+uc4:generatedFrom a owl:ObjectProperty ;
+    rdfs:domain uc4:DataStream ;
+    rdfs:range uc4:DataSource .
 
+uc4:hasAccuracy a owl:DatatypeProperty ;
+    rdfs:domain uc4:PerformanceMetric ;
+    rdfs:range xsd:float .
 
-###  http://ai4sweng.eu/ontology/uc4#participatesIn
-:participatesIn rdf:type owl:ObjectProperty ;
-                rdfs:domain :FederatedNode ;
-                rdfs:range :FederatedRound .
+uc4:hasBMS a owl:ObjectProperty ;
+    rdfs:domain uc4:EVSystem ;
+    rdfs:range uc4:BMS .
 
+uc4:hasBatteryState a owl:ObjectProperty ;
+    rdfs:domain uc4:BatterySystem ;
+    rdfs:range uc4:BatteryState .
 
-###  http://ai4sweng.eu/ontology/uc4#performsTask
-:performsTask rdf:type owl:ObjectProperty ;
-              rdfs:domain :MLModel ;
-              rdfs:range :MLTask .
+uc4:hasBatterySystem a owl:ObjectProperty ;
+    rdfs:domain uc4:EVSystem ;
+    rdfs:range uc4:BatterySystem .
 
+uc4:hasDebuggingProcess a owl:ObjectProperty ;
+    rdfs:label "hasDebuggingProcess"@en ;
+    rdfs:domain uc4:TinyMLDevice ;
+    rdfs:range uc4:DebuggingProcess .
 
-###  http://ai4sweng.eu/ontology/uc4#perturbsUpdate
-:perturbsUpdate rdf:type owl:ObjectProperty ;
-                rdfs:domain :DifferentialPrivacyMechanism ;
-                rdfs:range :ModelUpdate .
+uc4:hasDeploymentConfig a owl:ObjectProperty ;
+    rdfs:domain uc4:TinyMLDevice ;
+    rdfs:range uc4:DeploymentConfiguration .
 
+uc4:hasEnergyConsumption a owl:DatatypeProperty ;
+    rdfs:domain uc4:TinyMLDevice ;
+    rdfs:range xsd:float .
 
-###  http://ai4sweng.eu/ontology/uc4#producesAggregatedModel
-:producesAggregatedModel rdf:type owl:ObjectProperty ;
-                         rdfs:domain :FederatedCoordinator ;
-                         rdfs:range :AggregatedModel .
+uc4:hasLatency a owl:DatatypeProperty ;
+    rdfs:domain uc4:PerformanceMetric ;
+    rdfs:range xsd:float .
 
+uc4:hasModelSize a owl:DatatypeProperty ;
+    rdfs:domain uc4:ModelArtifact ;
+    rdfs:range xsd:integer .
 
-###  http://ai4sweng.eu/ontology/uc4#producesDataStream
-:producesDataStream rdf:type owl:ObjectProperty ;
-                    rdfs:domain :Sensor ;
-                    rdfs:range :DataStream .
+uc4:hasRUL a owl:ObjectProperty ;
+    rdfs:domain uc4:BatteryState ;
+    rdfs:range uc4:RemainingUsefulLife .
 
+uc4:hasRuntime a owl:ObjectProperty ;
+    rdfs:domain uc4:TinyMLDevice ;
+    rdfs:range uc4:OnDeviceRuntime .
 
-###  http://ai4sweng.eu/ontology/uc4#producesUpdate
-:producesUpdate rdf:type owl:ObjectProperty ;
-                rdfs:domain :FederatedNode ;
-                rdfs:range :ModelUpdate .
+uc4:hasSOC a owl:ObjectProperty ;
+    rdfs:domain uc4:BatteryState ;
+    rdfs:range uc4:StateOfCharge .
 
+uc4:hasSOH a owl:ObjectProperty ;
+    rdfs:domain uc4:BatteryState ;
+    rdfs:range uc4:StateOfHealth .
 
-###  http://ai4sweng.eu/ontology/uc4#protectsRound
-:protectsRound rdf:type owl:ObjectProperty ;
-               rdfs:domain :SecureAggregationMechanism ;
-               rdfs:range :FederatedRound .
+uc4:hasSample a owl:ObjectProperty ;
+    rdfs:domain uc4:DataStream ;
+    rdfs:range uc4:DataSample .
 
+uc4:hasSensor a owl:ObjectProperty ;
+    rdfs:label "hasSensor"@en ;
+    rdfs:domain uc4:EVSystem ;
+    rdfs:range uc4:Sensor .
 
-###  http://ai4sweng.eu/ontology/uc4#realizesRequirement
-:realizesRequirement rdf:type owl:ObjectProperty ;
-                     rdfs:domain :UseCase ;
-                     rdfs:range :Requirement .
+uc4:hasTimestamp a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime .
 
-
-###  http://ai4sweng.eu/ontology/uc4#refinesRequirement
-:refinesRequirement rdf:type owl:ObjectProperty ;
-                    rdfs:domain :Requirement ;
-                    rdfs:range :Requirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#satisfiesRequirement
-:satisfiesRequirement rdf:type owl:ObjectProperty ;
-                      rdfs:domain owl:Thing ;
-                      rdfs:range :Requirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#triggersController
-:triggersController rdf:type owl:ObjectProperty ;
-                    rdfs:domain :AdaptationTrigger ;
-                    rdfs:range :SelfAdaptiveController .
-
-
-###  http://ai4sweng.eu/ontology/uc4#tunesDevice
-:tunesDevice rdf:type owl:ObjectProperty ;
-             rdfs:domain :SelfAdaptiveController ;
-             rdfs:range :TinyMLDevice .
-
-
-###  http://ai4sweng.eu/ontology/uc4#tunesTrainingPipeline
-:tunesTrainingPipeline rdf:type owl:ObjectProperty ;
-                       rdfs:domain :BayesianOptimizationProcess ;
-                       rdfs:range :TrainingPipeline .
-
-
-###  http://ai4sweng.eu/ontology/uc4#usesKnowledgeGraph
-:usesKnowledgeGraph rdf:type owl:ObjectProperty ;
-                    rdfs:domain :MLModel ;
-                    rdfs:range :KnowledgeGraph .
-
-
-###  http://ai4sweng.eu/ontology/uc4#usesModel
-:usesModel rdf:type owl:ObjectProperty ;
-           rdfs:domain :MLPipeline ;
-           rdfs:range :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#usesReverseExecutionEngine
-:usesReverseExecutionEngine rdf:type owl:ObjectProperty ;
-                            rdfs:domain :DebuggingProcess ;
-                            rdfs:range :ReverseExecutionEngine .
-
-
-###  http://ai4sweng.eu/ontology/uc4#usesSlicingEngine
-:usesSlicingEngine rdf:type owl:ObjectProperty ;
-                   rdfs:domain :DebuggingProcess ;
-                   rdfs:range :DynamicSlicingEngine .
-
-
-###  http://ai4sweng.eu/ontology/uc4#validatedBy
-:validatedBy rdf:type owl:ObjectProperty ;
-             rdfs:domain :SystemComponent ;
-             rdfs:range :ValidationTest .
-
-
-###  http://ai4sweng.eu/ontology/uc4#verifiedBy
-:verifiedBy rdf:type owl:ObjectProperty ;
-            rdfs:domain :Requirement ;
-            rdfs:range :VerificationArtifact .
-
-
-###  http://webprotege.stanford.edu/RBPDvIo1A2Q9o0PQB644jvW
-<http://webprotege.stanford.edu/RBPDvIo1A2Q9o0PQB644jvW> rdf:type owl:ObjectProperty ;
-                                                         rdfs:subPropertyOf owl:topObjectProperty ;
-                                                         rdfs:domain :EVSystem ;
-                                                         rdfs:range :Sensor ;
-                                                         rdfs:label "hasSensor"@en .
-
-
-###  http://webprotege.stanford.edu/RBZzaqIqVauHBa2ezzx44XB
-<http://webprotege.stanford.edu/RBZzaqIqVauHBa2ezzx44XB> rdf:type owl:ObjectProperty ;
-                                                         rdfs:subPropertyOf owl:topObjectProperty ;
-                                                         rdfs:domain :TinyMLDevice ;
-                                                         rdfs:range :DebuggingProcess ;
-                                                         rdfs:label "hasDebuggingProcess"@en .
-
-
-#################################################################
-#    Data properties
-#################################################################
-
-###  http://ai4sweng.eu/ontology/uc4#description
-:description rdf:type owl:DatatypeProperty ;
-             rdfs:range xsd:string .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasAccuracy
-:hasAccuracy rdf:type owl:DatatypeProperty ;
-             rdfs:domain :PerformanceMetric ;
-             rdfs:range xsd:float .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasEnergyConsumption
-:hasEnergyConsumption rdf:type owl:DatatypeProperty ;
-                      rdfs:domain :TinyMLDevice ;
-                      rdfs:range xsd:float .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasLatency
-:hasLatency rdf:type owl:DatatypeProperty ;
-            rdfs:domain :PerformanceMetric ;
-            rdfs:range xsd:float .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasModelSize
-:hasModelSize rdf:type owl:DatatypeProperty ;
-              rdfs:domain :ModelArtifact ;
-              rdfs:range xsd:integer .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasTimestamp
-:hasTimestamp rdf:type owl:DatatypeProperty ;
-              rdfs:range xsd:dateTime .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasUnit
-:hasUnit rdf:type owl:DatatypeProperty ;
-         rdfs:range xsd:string .
-
-
-###  http://ai4sweng.eu/ontology/uc4#hasValue
-:hasValue rdf:type owl:DatatypeProperty ;
-          rdfs:range xsd:float .
-
-
-###  http://ai4sweng.eu/ontology/uc4#id
-:id rdf:type owl:DatatypeProperty ;
+uc4:hasUnit a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
+uc4:hasValue a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
 
-###  http://ai4sweng.eu/ontology/uc4#name
-:name rdf:type owl:DatatypeProperty ;
-      rdfs:range xsd:string .
+uc4:implementsModel a owl:ObjectProperty ;
+    rdfs:domain uc4:ModelArtifact ;
+    rdfs:range uc4:MLModel .
 
+uc4:monitorsMetric a owl:ObjectProperty ;
+    rdfs:domain uc4:MonitoringProcess ;
+    rdfs:range uc4:PerformanceMetric .
 
-###  http://ai4sweng.eu/ontology/uc4#priority
-:priority rdf:type owl:DatatypeProperty ;
-          rdfs:domain :Requirement ;
-          rdfs:range xsd:string .
+uc4:observesComponent a owl:ObjectProperty ;
+    rdfs:domain uc4:MonitoringProcess ;
+    rdfs:range bb:SystemComponent .
 
+uc4:optimizesHyperparameters a owl:ObjectProperty ;
+    rdfs:domain uc4:BayesianOptimizationProcess ;
+    rdfs:range uc4:HyperparameterConfiguration .
 
-#################################################################
-#    Classes
-#################################################################
+uc4:orchestrates a owl:ObjectProperty ;
+    rdfs:domain uc4:FederatedCoordinator ;
+    rdfs:range uc4:FederatedRound .
 
-###  http://ai4sweng.eu/ontology/uc4#AccelerationSensor
-:AccelerationSensor rdf:type owl:Class ;
-                    rdfs:subClassOf :Sensor .
+uc4:participatesIn a owl:ObjectProperty ;
+    rdfs:domain uc4:FederatedNode ;
+    rdfs:range uc4:FederatedRound .
 
+uc4:performsTask a owl:ObjectProperty ;
+    rdfs:domain uc4:MLModel ;
+    rdfs:range uc4:MLTask .
 
-###  http://ai4sweng.eu/ontology/uc4#Actor
-:Actor rdf:type owl:Class .
+uc4:perturbsUpdate a owl:ObjectProperty ;
+    rdfs:domain uc4:DifferentialPrivacyMechanism ;
+    rdfs:range uc4:ModelUpdate .
 
+uc4:producesAggregatedModel a owl:ObjectProperty ;
+    rdfs:domain uc4:FederatedCoordinator ;
+    rdfs:range uc4:AggregatedModel .
 
-###  http://ai4sweng.eu/ontology/uc4#AdaptationTrigger
-:AdaptationTrigger rdf:type owl:Class .
+uc4:producesDataStream a owl:ObjectProperty ;
+    rdfs:domain uc4:Sensor ;
+    rdfs:range uc4:DataStream .
 
+uc4:producesUpdate a owl:ObjectProperty ;
+    rdfs:domain uc4:FederatedNode ;
+    rdfs:range uc4:ModelUpdate .
 
-###  http://ai4sweng.eu/ontology/uc4#AggregatedModel
-:AggregatedModel rdf:type owl:Class .
+uc4:protectsRound a owl:ObjectProperty ;
+    rdfs:domain uc4:SecureAggregationMechanism ;
+    rdfs:range uc4:FederatedRound .
 
+uc4:triggersController a owl:ObjectProperty ;
+    rdfs:domain uc4:AdaptationTrigger ;
+    rdfs:range uc4:SelfAdaptiveController .
 
-###  http://ai4sweng.eu/ontology/uc4#AnomalyDetectionModel
-:AnomalyDetectionModel rdf:type owl:Class ;
-                       rdfs:subClassOf :MLModel .
+uc4:tunesDevice a owl:ObjectProperty ;
+    rdfs:domain uc4:SelfAdaptiveController ;
+    rdfs:range uc4:TinyMLDevice .
 
+uc4:tunesTrainingPipeline a owl:ObjectProperty ;
+    rdfs:domain uc4:BayesianOptimizationProcess ;
+    rdfs:range uc4:TrainingPipeline .
 
-###  http://ai4sweng.eu/ontology/uc4#AnomalyDetectionTask
-:AnomalyDetectionTask rdf:type owl:Class ;
-                      rdfs:subClassOf :MLTask .
+uc4:usesKnowledgeGraph a owl:ObjectProperty ;
+    rdfs:domain uc4:MLModel ;
+    rdfs:range uc4:KnowledgeGraph .
 
+uc4:usesModel a owl:ObjectProperty ;
+    rdfs:domain uc4:MLPipeline ;
+    rdfs:range uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#AutoencoderModel
-:AutoencoderModel rdf:type owl:Class ;
-                  rdfs:subClassOf :MLModel .
+uc4:usesReverseExecutionEngine a owl:ObjectProperty ;
+    rdfs:domain uc4:DebuggingProcess ;
+    rdfs:range uc4:ReverseExecutionEngine .
 
+uc4:usesSlicingEngine a owl:ObjectProperty ;
+    rdfs:domain uc4:DebuggingProcess ;
+    rdfs:range uc4:DynamicSlicingEngine .
 
-###  http://ai4sweng.eu/ontology/uc4#BMS
-:BMS rdf:type owl:Class .
+uc4:AdaptationTrigger a owl:Class .
 
+uc4:AggregatedModel a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#BatteryCell
-:BatteryCell rdf:type owl:Class .
+uc4:BMS a owl:Class .
 
+uc4:BatteryPack a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#BatteryModule
-:BatteryModule rdf:type owl:Class .
+uc4:DataSample a owl:Class .
 
+uc4:DeploymentConfiguration a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#BatteryPack
-:BatteryPack rdf:type owl:Class .
+uc4:DifferentialPrivacyMechanism a owl:Class .
 
+uc4:DynamicSlicingEngine a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#BatteryState
-:BatteryState rdf:type owl:Class .
+uc4:HyperparameterConfiguration a owl:Class .
 
+uc4:KnowledgeGraph a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#BatterySystem
-:BatterySystem rdf:type owl:Class .
+uc4:OnDeviceRuntime a owl:Class .
 
+uc4:RNNModel a owl:Class ;
+    rdfs:subClassOf uc4:MLModel .
 
-###  http://ai4sweng.eu/ontology/uc4#BayesianOptimizationProcess
-:BayesianOptimizationProcess rdf:type owl:Class .
+uc4:RemainingUsefulLife a owl:Class .
 
+uc4:ReverseExecutionEngine a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#CNNModel
-:CNNModel rdf:type owl:Class ;
-          rdfs:subClassOf :MLModel .
+uc4:SecureAggregationMechanism a owl:Class .
 
+uc4:StateOfCharge a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#ComputeConstraint
-:ComputeConstraint rdf:type owl:Class ;
-                   rdfs:subClassOf :ResourceConstraint .
+uc4:StateOfHealth a owl:Class .
 
+uc4:TrainingPipeline a owl:Class ;
+    rdfs:subClassOf uc4:MLPipeline .
 
-###  http://ai4sweng.eu/ontology/uc4#Constraint
-:Constraint rdf:type owl:Class .
+uc4:UC4_NextGenBatteryManagement a owl:Class ;
+    rdfs:subClassOf bb:UseCase .
 
+uc4:BayesianOptimizationProcess a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#CurrentSensor
-:CurrentSensor rdf:type owl:Class ;
-               rdfs:subClassOf :Sensor .
+uc4:MonitoringProcess a owl:Class .
 
+uc4:BatterySystem a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DataPrivacySpecialist
-:DataPrivacySpecialist rdf:type owl:Class ;
-                       rdfs:subClassOf :Actor .
+uc4:DebuggingProcess a owl:Class .
 
+uc4:EVSystem a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DataSample
-:DataSample rdf:type owl:Class .
+uc4:FederatedCoordinator a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
 
+uc4:FederatedNode a owl:Class ;
+    rdfs:subClassOf uc4:TinyMLDevice .
 
-###  http://ai4sweng.eu/ontology/uc4#DataSource
-:DataSource rdf:type owl:Class .
+uc4:FederatedRound a owl:Class .
 
+uc4:ModelUpdate a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DataSpecification
-:DataSpecification rdf:type owl:Class ;
-                   rdfs:subClassOf :Specification .
+uc4:PerformanceMetric a owl:Class .
 
+uc4:SelfAdaptiveController a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DataStream
-:DataStream rdf:type owl:Class .
+uc4:BatteryState a owl:Class .
 
+uc4:DataSource a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DebuggingProcess
-:DebuggingProcess rdf:type owl:Class .
+uc4:DataStream a owl:Class .
 
+uc4:MLTask a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DeploymentConfiguration
-:DeploymentConfiguration rdf:type owl:Class .
+uc4:ModelArtifact a owl:Class .
 
+uc4:Sensor a owl:Class .
 
-###  http://ai4sweng.eu/ontology/uc4#DeploymentRequirement
-:DeploymentRequirement rdf:type owl:Class ;
-                       rdfs:subClassOf :NonFunctionalRequirement .
+uc4:MLPipeline a owl:Class .
 
+uc4:TinyMLDevice a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
 
-###  http://ai4sweng.eu/ontology/uc4#DifferentialPrivacyConstraint
-:DifferentialPrivacyConstraint rdf:type owl:Class ;
-                               rdfs:subClassOf :PrivacyConstraint .
+uc4:MLModel a owl:Class .
 
-
-###  http://ai4sweng.eu/ontology/uc4#DifferentialPrivacyMechanism
-:DifferentialPrivacyMechanism rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#DynamicSlicingEngine
-:DynamicSlicingEngine rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#EVSoftwareEngineer
-:EVSoftwareEngineer rdf:type owl:Class ;
-                    rdfs:subClassOf :Actor .
-
-
-###  http://ai4sweng.eu/ontology/uc4#EVSystem
-:EVSystem rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#EdgeGateway
-:EdgeGateway rdf:type owl:Class ;
-             rdfs:subClassOf :TinyMLDevice .
-
-
-###  http://ai4sweng.eu/ontology/uc4#EncryptionConstraint
-:EncryptionConstraint rdf:type owl:Class ;
-                      rdfs:subClassOf :PrivacyConstraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#EnergyConstraint
-:EnergyConstraint rdf:type owl:Class ;
-                  rdfs:subClassOf :ResourceConstraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ExternalAPIDataSource
-:ExternalAPIDataSource rdf:type owl:Class ;
-                       rdfs:subClassOf :DataSource .
-
-
-###  http://ai4sweng.eu/ontology/uc4#FederatedCoordinator
-:FederatedCoordinator rdf:type owl:Class ;
-                      rdfs:subClassOf :SystemComponent .
-
-
-###  http://ai4sweng.eu/ontology/uc4#FederatedNode
-:FederatedNode rdf:type owl:Class ;
-               rdfs:subClassOf :TinyMLDevice .
-
-
-###  http://ai4sweng.eu/ontology/uc4#FederatedRound
-:FederatedRound rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#FederatedTrainingPipeline
-:FederatedTrainingPipeline rdf:type owl:Class ;
-                           rdfs:subClassOf :MLPipeline .
-
-
-###  http://ai4sweng.eu/ontology/uc4#FunctionalRequirement
-:FunctionalRequirement rdf:type owl:Class ;
-                       rdfs:subClassOf :Requirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#GNNModel
-:GNNModel rdf:type owl:Class ;
-          rdfs:subClassOf :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#Goal
-:Goal rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#GraphEdge
-:GraphEdge rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#GraphNode
-:GraphNode rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#HyperparameterConfiguration
-:HyperparameterConfiguration rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#InferencePipeline
-:InferencePipeline rdf:type owl:Class ;
-                   rdfs:subClassOf :MLPipeline .
-
-
-###  http://ai4sweng.eu/ontology/uc4#KnowledgeExtractionPipeline
-:KnowledgeExtractionPipeline rdf:type owl:Class ;
-                             rdfs:subClassOf :MLPipeline .
-
-
-###  http://ai4sweng.eu/ontology/uc4#KnowledgeExtractionTask
-:KnowledgeExtractionTask rdf:type owl:Class ;
-                         rdfs:subClassOf :MLTask .
-
-
-###  http://ai4sweng.eu/ontology/uc4#KnowledgeGraph
-:KnowledgeGraph rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#LLMModel
-:LLMModel rdf:type owl:Class ;
-          rdfs:subClassOf :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#LSTMModel
-:LSTMModel rdf:type owl:Class ;
-           rdfs:subClassOf :RNNModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#MLModel
-:MLModel rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#MLPipeline
-:MLPipeline rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#MLTask
-:MLTask rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#MemoryConstraint
-:MemoryConstraint rdf:type owl:Class ;
-                  rdfs:subClassOf :ResourceConstraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ModelArtifact
-:ModelArtifact rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ModelSpecification
-:ModelSpecification rdf:type owl:Class ;
-                    rdfs:subClassOf :Specification .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ModelUpdate
-:ModelUpdate rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#MonitoringProcess
-:MonitoringProcess rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#NoRawDataSharingConstraint
-:NoRawDataSharingConstraint rdf:type owl:Class ;
-                            rdfs:subClassOf :PrivacyConstraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#NonFunctionalRequirement
-:NonFunctionalRequirement rdf:type owl:Class ;
-                          rdfs:subClassOf :Requirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#OnBoardController
-:OnBoardController rdf:type owl:Class ;
-                   rdfs:subClassOf :TinyMLDevice .
-
-
-###  http://ai4sweng.eu/ontology/uc4#OnBoardDataSource
-:OnBoardDataSource rdf:type owl:Class ;
-                   rdfs:subClassOf :DataSource .
-
-
-###  http://ai4sweng.eu/ontology/uc4#OnDeviceRuntime
-:OnDeviceRuntime rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#PerformanceMetric
-:PerformanceMetric rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#PerformanceRequirement
-:PerformanceRequirement rdf:type owl:Class ;
-                        rdfs:subClassOf :NonFunctionalRequirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#PrivacyConstraint
-:PrivacyConstraint rdf:type owl:Class ;
-                   rdfs:subClassOf :Constraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#PrivacyRequirement
-:PrivacyRequirement rdf:type owl:Class ;
-                    rdfs:subClassOf :NonFunctionalRequirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#PrunedModelArtifact
-:PrunedModelArtifact rdf:type owl:Class ;
-                     rdfs:subClassOf :ModelArtifact .
-
-
-###  http://ai4sweng.eu/ontology/uc4#QuantizedModelArtifact
-:QuantizedModelArtifact rdf:type owl:Class ;
-                        rdfs:subClassOf :ModelArtifact .
-
-
-###  http://ai4sweng.eu/ontology/uc4#RNNModel
-:RNNModel rdf:type owl:Class ;
-          rdfs:subClassOf :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#RULPredictionModel
-:RULPredictionModel rdf:type owl:Class ;
-                    rdfs:subClassOf :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#RULPredictionTask
-:RULPredictionTask rdf:type owl:Class ;
-                   rdfs:subClassOf :MLTask .
-
-
-###  http://ai4sweng.eu/ontology/uc4#RandomForestModel
-:RandomForestModel rdf:type owl:Class ;
-                   rdfs:subClassOf :MLModel .
-
-
-###  http://ai4sweng.eu/ontology/uc4#RemainingUsefulLife
-:RemainingUsefulLife rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#Requirement
-:Requirement rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ResourceConstraint
-:ResourceConstraint rdf:type owl:Class ;
-                    rdfs:subClassOf :Constraint .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ReverseExecutionEngine
-:ReverseExecutionEngine rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SafetyRequirement
-:SafetyRequirement rdf:type owl:Class ;
-                   rdfs:subClassOf :NonFunctionalRequirement .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SecureAggregationMechanism
-:SecureAggregationMechanism rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SecuritySpecification
-:SecuritySpecification rdf:type owl:Class ;
-                       rdfs:subClassOf :Specification .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SelfAdaptiveController
-:SelfAdaptiveController rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#Sensor
-:Sensor rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SequencePredictionTask
-:SequencePredictionTask rdf:type owl:Class ;
-                        rdfs:subClassOf :MLTask .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SoftwareModule
-:SoftwareModule rdf:type owl:Class ;
-                rdfs:subClassOf :SystemComponent .
-
-
-###  http://ai4sweng.eu/ontology/uc4#Specification
-:Specification rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#StateOfCharge
-:StateOfCharge rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#StateOfHealth
-:StateOfHealth rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SystemComponent
-:SystemComponent rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#SystemSpecification
-:SystemSpecification rdf:type owl:Class ;
-                     rdfs:subClassOf :Specification .
-
-
-###  http://ai4sweng.eu/ontology/uc4#TemperatureSensor
-:TemperatureSensor rdf:type owl:Class ;
-                   rdfs:subClassOf :Sensor .
-
-
-###  http://ai4sweng.eu/ontology/uc4#TinyMLDeveloper
-:TinyMLDeveloper rdf:type owl:Class ;
-                 rdfs:subClassOf :Actor .
-
-
-###  http://ai4sweng.eu/ontology/uc4#TinyMLDevice
-:TinyMLDevice rdf:type owl:Class ;
-              rdfs:subClassOf :SystemComponent .
-
-
-###  http://ai4sweng.eu/ontology/uc4#TrainingPipeline
-:TrainingPipeline rdf:type owl:Class ;
-                  rdfs:subClassOf :MLPipeline .
-
-
-###  http://ai4sweng.eu/ontology/uc4#TransferLearningModelArtifact
-:TransferLearningModelArtifact rdf:type owl:Class ;
-                               rdfs:subClassOf :ModelArtifact .
-
-
-###  http://ai4sweng.eu/ontology/uc4#UC4_NextGenBatteryManagement
-:UC4_NextGenBatteryManagement rdf:type owl:Class ;
-                              rdfs:subClassOf :UseCase .
-
-
-###  http://ai4sweng.eu/ontology/uc4#UnstructuredDataSource
-:UnstructuredDataSource rdf:type owl:Class ;
-                        rdfs:subClassOf :DataSource .
-
-
-###  http://ai4sweng.eu/ontology/uc4#UnstructuredDocument
-:UnstructuredDocument rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#UseCase
-:UseCase rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#ValidationTest
-:ValidationTest rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#VerificationArtifact
-:VerificationArtifact rdf:type owl:Class .
-
-
-###  http://ai4sweng.eu/ontology/uc4#VoltageSensor
-:VoltageSensor rdf:type owl:Class ;
-               rdfs:subClassOf :Sensor .
-
-
-###  http://webprotege.stanford.edu/RCjtCqJ0hmqwIIjWOnHtzRH
-<http://webprotege.stanford.edu/RCjtCqJ0hmqwIIjWOnHtzRH> rdf:type owl:Class ;
-                                                         rdfs:label "Main"@en .
-
-
-###  Generated by the OWL API (version 4.5.13) https://github.com/owlcs/owlapi

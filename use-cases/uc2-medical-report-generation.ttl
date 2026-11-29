@@ -1,433 +1,386 @@
-@prefix :      <http://ai4sweng.eu/ontology/uc2#> .
-@prefix owl:   <http://www.w3.org/2002/07/owl#> .
-@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uc2: <http://ai4sweng.eu/ontology/uc2#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-# Ontology header
-#################################################################
-
-<http://ai4sweng.eu/ontology/uc2>
-    rdf:type owl:Ontology ;
+<http://ai4sweng.eu/ontology/uc2> a owl:Ontology ;
     rdfs:label "AI4SWENG UC2 Ontology – Automating Medical Report Generation Using LLMs" ;
-    rdfs:comment "Unified ontology for UC2: use case, actors, requirements/specifications, EHR patient data, LLM-based report generation workflow, compliance checks, secure storage/distribution, and traceability artifacts." .
-
-#################################################################
-# CLASSES
-#################################################################
-
-### Use cases & actors
-
-:UseCase rdf:type owl:Class .
-:UC2_AutomatedMedicalReportGeneration rdf:type owl:Class ;
-    rdfs:subClassOf :UseCase .
-
-:Actor rdf:type owl:Class .
-:HealthcareProfessional rdf:type owl:Class ;
-    rdfs:subClassOf :Actor .
-:Doctor rdf:type owl:Class ;
-    rdfs:subClassOf :HealthcareProfessional .
-:Nurse rdf:type owl:Class ;
-    rdfs:subClassOf :HealthcareProfessional .
-:MedicalAssistant rdf:type owl:Class ;
-    rdfs:subClassOf :HealthcareProfessional .
-
-:Goal rdf:type owl:Class .
-:EfficiencyGoal rdf:type owl:Class ;
-    rdfs:subClassOf :Goal .
-:AccuracyGoal rdf:type owl:Class ;
-    rdfs:subClassOf :Goal .
-:ConsistencyGoal rdf:type owl:Class ;
-    rdfs:subClassOf :Goal .
-:ComplianceGoal rdf:type owl:Class ;
-    rdfs:subClassOf :Goal .
-
-### Requirements & specifications (shared pattern with UC4)
-
-:Requirement rdf:type owl:Class .
-:FunctionalRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :Requirement .
-:NonFunctionalRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :Requirement .
-:PrivacyRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :NonFunctionalRequirement .
-:SecurityRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :NonFunctionalRequirement .
-:PerformanceRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :NonFunctionalRequirement .
-:UsabilityRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :NonFunctionalRequirement .
-:ComplianceRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :NonFunctionalRequirement .
-
-:Specification rdf:type owl:Class .
-:SystemSpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-:ModelSpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-:DataSpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-:SecuritySpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-:ComplianceSpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-:TemplateSpecification rdf:type owl:Class ;
-    rdfs:subClassOf :Specification .
-
-:Constraint rdf:type owl:Class .
-:PrivacyConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :Constraint .
-:SecurityConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :Constraint .
-:RegulatoryConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :Constraint .
-:DataQualityConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :Constraint .
-
-:HIPAAConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :RegulatoryConstraint .
-:BillingConstraint rdf:type owl:Class ;
-    rdfs:subClassOf :RegulatoryConstraint .
-
-:SystemComponent rdf:type owl:Class .
-:SoftwareModule rdf:type owl:Class ;
-    rdfs:subClassOf :SystemComponent .
-:ValidationTest rdf:type owl:Class .
-:VerificationArtifact rdf:type owl:Class .
-
-### Healthcare domain (EHR, patients, clinical content)
-
-:HealthcareOrganization rdf:type owl:Class .
-:Patient rdf:type owl:Class .
-:Encounter rdf:type owl:Class .
-
-:EHRSystem rdf:type owl:Class ;
-    rdfs:subClassOf :SystemComponent .
-:MedicalRecord rdf:type owl:Class .
-:PatientData rdf:type owl:Class .
-:DemographicData rdf:type owl:Class ;
-    rdfs:subClassOf :PatientData .
-:MedicalHistory rdf:type owl:Class ;
-    rdfs:subClassOf :PatientData .
-:Symptom rdf:type owl:Class ;
-    rdfs:subClassOf :PatientData .
-:DiagnosticTestResult rdf:type owl:Class ;
-    rdfs:subClassOf :PatientData .
-:TreatmentPlan rdf:type owl:Class ;
-    rdfs:subClassOf :PatientData .
-
-:ClinicalTerminology rdf:type owl:Class .
-:StandardVocabulary rdf:type owl:Class ;
-    rdfs:subClassOf :ClinicalTerminology .
-
-### Medical report domain (templates, sections, drafts, approvals)
-
-:MedicalReport rdf:type owl:Class .
-:DraftMedicalReport rdf:type owl:Class ;
-    rdfs:subClassOf :MedicalReport .
-:FinalMedicalReport rdf:type owl:Class ;
-    rdfs:subClassOf :MedicalReport .
-
-:ReportTemplate rdf:type owl:Class .
-:ReportGuideline rdf:type owl:Class .
-
-:ReportSection rdf:type owl:Class .
-:PatientInformationSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:ChiefComplaintSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:MedicalHistorySection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:PhysicalExaminationSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:DiagnosticResultsSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:DiagnosisSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:TreatmentPlanSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-:FollowUpRecommendationSection rdf:type owl:Class ;
-    rdfs:subClassOf :ReportSection .
-
-:ReviewAction rdf:type owl:Class .
-:EditAction rdf:type owl:Class ;
-    rdfs:subClassOf :ReviewAction .
-:ApprovalAction rdf:type owl:Class ;
-    rdfs:subClassOf :ReviewAction .
-
-### LLM / automated code generation platform
-
-:AutomatedCodeGenerationPlatform rdf:type owl:Class ;
-    rdfs:subClassOf :SystemComponent .
-:LLMModel rdf:type owl:Class .
-:Prompt rdf:type owl:Class .
-:PromptTemplate rdf:type owl:Class ;
-    rdfs:subClassOf :Prompt .
-:ModelOutput rdf:type owl:Class .
-
-:ReportGenerationPipeline rdf:type owl:Class ;
-    rdfs:subClassOf :SoftwareModule .
-:DataIngestionPipeline rdf:type owl:Class ;
-    rdfs:subClassOf :SoftwareModule .
-:ComplianceCheckPipeline rdf:type owl:Class ;
-    rdfs:subClassOf :SoftwareModule .
-:StorageAndDistributionPipeline rdf:type owl:Class ;
-    rdfs:subClassOf :SoftwareModule .
-
-### Compliance, access control, and audit
-
-:ComplianceCheck rdf:type owl:Class .
-:ComplianceIssue rdf:type owl:Class .
-:RegulatoryStandard rdf:type owl:Class .
-:HIPAA rdf:type owl:Class ;
-    rdfs:subClassOf :RegulatoryStandard .
-
-:BillingRequirement rdf:type owl:Class ;
-    rdfs:subClassOf :RegulatoryStandard .
-
-:AccessControlPolicy rdf:type owl:Class .
-:AuthorizedProvider rdf:type owl:Class ;
-    rdfs:subClassOf :Actor .
-:PatientRequester rdf:type owl:Class ;
-    rdfs:subClassOf :Actor .
-
-:SecureStorage rdf:type owl:Class .
-:DistributionChannel rdf:type owl:Class .
-
-:AuditTrail rdf:type owl:Class .
-:AuditEvent rdf:type owl:Class .
-
-### Error handling / alternative flows
-
-:InputDataError rdf:type owl:Class .
-:InconsistencyDetected rdf:type owl:Class ;
-    rdfs:subClassOf :InputDataError .
-:ErrorPrompt rdf:type owl:Class .
-
-#################################################################
-# OBJECT PROPERTIES
-#################################################################
-
-### Use case relations
-
-:involvesActor rdf:type owl:ObjectProperty ;
-    rdfs:domain :UseCase ;
-    rdfs:range :Actor .
-
-:hasGoal rdf:type owl:ObjectProperty ;
-    rdfs:domain :UseCase ;
-    rdfs:range :Goal .
-
-:realizesRequirement rdf:type owl:ObjectProperty ;
-    rdfs:domain :UseCase ;
-    rdfs:range :Requirement .
-
-### Req/spec/traceability relations
-
-:hasRequirement rdf:type owl:ObjectProperty ;
-    rdfs:domain :SystemComponent ;
-    rdfs:range :Requirement .
-
-:hasSpecification rdf:type owl:ObjectProperty ;
-    rdfs:domain :SystemComponent ;
-    rdfs:range :Specification .
-
-:isDerivedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :Requirement ;
-    rdfs:range :Specification .
-
-:constrainedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain owl:Thing ;
-    rdfs:range :Constraint .
-
-:satisfiesRequirement rdf:type owl:ObjectProperty ;
-    rdfs:domain owl:Thing ;
-    rdfs:range :Requirement .
-
-:refinesRequirement rdf:type owl:ObjectProperty ;
-    rdfs:domain :Requirement ;
-    rdfs:range :Requirement .
-
-:verifiedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :Requirement ;
-    rdfs:range :VerificationArtifact .
-
-:validatedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :SystemComponent ;
-    rdfs:range :ValidationTest .
-
-### Healthcare data & EHR
-
-:storedInEHR rdf:type owl:ObjectProperty ;
-    rdfs:domain :MedicalRecord ;
-    rdfs:range :EHRSystem .
-
-:hasMedicalRecord rdf:type owl:ObjectProperty ;
-    rdfs:domain :Patient ;
-    rdfs:range :MedicalRecord .
-
-:hasEncounter rdf:type owl:ObjectProperty ;
-    rdfs:domain :Patient ;
-    rdfs:range :Encounter .
-
-:hasPatientData rdf:type owl:ObjectProperty ;
-    rdfs:domain :MedicalRecord ;
-    rdfs:range :PatientData .
-
-:extractedFromEHR rdf:type owl:ObjectProperty ;
-    rdfs:domain :PatientData ;
-    rdfs:range :EHRSystem .
-
-### Report generation workflow
-
-:inputsPatientData rdf:type owl:ObjectProperty ;
-    rdfs:domain :HealthcareProfessional ;
-    rdfs:range :PatientData .
-
-:usesPlatform rdf:type owl:ObjectProperty ;
-    rdfs:domain :HealthcareProfessional ;
-    rdfs:range :AutomatedCodeGenerationPlatform .
-
-:usesLLM rdf:type owl:ObjectProperty ;
-    rdfs:domain :AutomatedCodeGenerationPlatform ;
-    rdfs:range :LLMModel .
-
-:usesPrompt rdf:type owl:ObjectProperty ;
-    rdfs:domain :AutomatedCodeGenerationPlatform ;
-    rdfs:range :Prompt .
-
-:generatesDraftReport rdf:type owl:ObjectProperty ;
-    rdfs:domain :AutomatedCodeGenerationPlatform ;
-    rdfs:range :DraftMedicalReport .
-
-:basedOnTemplate rdf:type owl:ObjectProperty ;
-    rdfs:domain :MedicalReport ;
-    rdfs:range :ReportTemplate .
-
-:basedOnGuideline rdf:type owl:ObjectProperty ;
-    rdfs:domain :MedicalReport ;
-    rdfs:range :ReportGuideline .
-
-:containsSection rdf:type owl:ObjectProperty ;
-    rdfs:domain :MedicalReport ;
-    rdfs:range :ReportSection .
-
-:reviewedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :DraftMedicalReport ;
-    rdfs:range :HealthcareProfessional .
-
-:editedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :DraftMedicalReport ;
-    rdfs:range :HealthcareProfessional .
-
-:finalizedInto rdf:type owl:ObjectProperty ;
-    rdfs:domain :DraftMedicalReport ;
-    rdfs:range :FinalMedicalReport .
-
-:approvedBy rdf:type owl:ObjectProperty ;
-    rdfs:domain :FinalMedicalReport ;
-    rdfs:range :HealthcareProfessional .
-
-### Compliance and audit
-
-:undergoesComplianceCheck rdf:type owl:ObjectProperty ;
-    rdfs:domain :FinalMedicalReport ;
-    rdfs:range :ComplianceCheck .
-
-:checksAgainstStandard rdf:type owl:ObjectProperty ;
-    rdfs:domain :ComplianceCheck ;
-    rdfs:range :RegulatoryStandard .
-
-:identifiesComplianceIssue rdf:type owl:ObjectProperty ;
-    rdfs:domain :ComplianceCheck ;
-    rdfs:range :ComplianceIssue .
-
-:notifiesProfessional rdf:type owl:ObjectProperty ;
-    rdfs:domain :ComplianceIssue ;
-    rdfs:range :HealthcareProfessional .
-
-:enforcedByPolicy rdf:type owl:ObjectProperty ;
-    rdfs:domain :EHRSystem ;
-    rdfs:range :AccessControlPolicy .
-
-:grantsAccessTo rdf:type owl:ObjectProperty ;
-    rdfs:domain :AccessControlPolicy ;
-    rdfs:range :Actor .
-
-:storedInSecureStorage rdf:type owl:ObjectProperty ;
-    rdfs:domain :FinalMedicalReport ;
-    rdfs:range :SecureStorage .
-
-:distributedVia rdf:type owl:ObjectProperty ;
-    rdfs:domain :FinalMedicalReport ;
-    rdfs:range :DistributionChannel .
-
-:hasAuditTrail rdf:type owl:ObjectProperty ;
-    rdfs:domain :SystemComponent ;
-    rdfs:range :AuditTrail .
-
-:recordsAuditEvent rdf:type owl:ObjectProperty ;
-    rdfs:domain :AuditTrail ;
-    rdfs:range :AuditEvent .
-
-### Alternative flow: errors in input data
-
-:detectsInputError rdf:type owl:ObjectProperty ;
-    rdfs:domain :AutomatedCodeGenerationPlatform ;
-    rdfs:range :InputDataError .
-
-:promptsCorrection rdf:type owl:ObjectProperty ;
-    rdfs:domain :InputDataError ;
-    rdfs:range :ErrorPrompt .
-
-#################################################################
-# DATA PROPERTIES
-#################################################################
-
-:id rdf:type owl:DatatypeProperty ;
+    bb:selectsCategory bb:ComplianceRequirement,
+        bb:DataQualityConstraint,
+        bb:PrivacyConstraint,
+        bb:PrivacyRequirement,
+        bb:RegulatoryConstraint,
+        bb:SecurityRequirement,
+        bb:SecuritySpecification,
+        bb:UsabilityRequirement ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Unified ontology for UC2: use case, actors, requirements/specifications, EHR patient data, LLM-based report generation workflow, compliance checks, secure storage/distribution, and traceability artifacts.",
+        "v2.0.1: imports backbone 1.1.0; adds dcterms:license (CC BY 4.0). UC2 regulatory modelling aligned with the UC2 specification and NFR-UC2-02: HIPAA and HIPAAConstraint replaced by GDPR, KVKK and EUAIAct (and matching constraints); BillingRequirement renamed BillingRegulation."@en,
+        "v2.0.1: refactored from source file 'ai4sweng_uc2_ontology.ttl' (unversioned (treated as v1)). Schematic (backbone) terms removed from this namespace and imported from bb: instead; references rewritten to bb:. Thematic content unchanged except where noted in ttl_validation.md."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/backbone/1.1.0> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/uc2/2.0.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/uc2/2.0.1> ;
+    owl:versionInfo "2.0.1" .
+
+uc2:AccuracyGoal a owl:Class ;
+    rdfs:subClassOf bb:Goal .
+
+uc2:ApprovalAction a owl:Class ;
+    rdfs:subClassOf uc2:ReviewAction .
+
+uc2:AuthorizedProvider a owl:Class ;
+    rdfs:subClassOf bb:Actor .
+
+uc2:BillingConstraint a owl:Class ;
+    rdfs:subClassOf bb:RegulatoryConstraint .
+
+uc2:BillingRegulation a owl:Class ;
+    rdfs:comment "Renamed from BillingRequirement in 2.0.1 (it is a regulatory source, not an indexed requirement). No UC2 requirement or specification mentions billing; candidate for removal by the UC2 owner."@en ;
+    rdfs:subClassOf uc2:RegulatoryStandard .
+
+uc2:ChiefComplaintSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:ComplianceCheckPipeline a owl:Class ;
+    rdfs:subClassOf uc2:SoftwareModule .
+
+uc2:ComplianceGoal a owl:Class ;
+    rdfs:subClassOf bb:Goal .
+
+uc2:ComplianceSpecification a owl:Class ;
+    rdfs:subClassOf bb:Specification .
+
+uc2:ConsistencyGoal a owl:Class ;
+    rdfs:subClassOf bb:Goal .
+
+uc2:DataIngestionPipeline a owl:Class ;
+    rdfs:subClassOf uc2:SoftwareModule .
+
+uc2:DemographicData a owl:Class ;
+    rdfs:subClassOf uc2:PatientData .
+
+uc2:DiagnosisSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:DiagnosticResultsSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:DiagnosticTestResult a owl:Class ;
+    rdfs:subClassOf uc2:PatientData .
+
+uc2:Doctor a owl:Class ;
+    rdfs:subClassOf uc2:HealthcareProfessional .
+
+uc2:EUAIAct a owl:Class ;
+    rdfs:label "EU Artificial Intelligence Act, Regulation (EU) 2024/1689"@en ;
+    rdfs:comment "Added in 2.0.1; cited by NFR-UC2-02 and specification UC-UC2-01."@en ;
+    rdfs:subClassOf uc2:RegulatoryStandard .
+
+uc2:EUAIActConstraint a owl:Class ;
+    rdfs:comment "Constraint derived from EUAIAct. Added in 2.0.1, replacing HIPAAConstraint."@en ;
+    rdfs:subClassOf bb:RegulatoryConstraint .
+
+uc2:EditAction a owl:Class ;
+    rdfs:subClassOf uc2:ReviewAction .
+
+uc2:EfficiencyGoal a owl:Class ;
+    rdfs:subClassOf bb:Goal .
+
+uc2:FollowUpRecommendationSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:GDPR a owl:Class ;
+    rdfs:label "General Data Protection Regulation (EU) 2016/679"@en ;
+    rdfs:comment "Added in 2.0.1; cited by NFR-UC2-02 and specification UC-UC2-01."@en ;
+    rdfs:subClassOf uc2:RegulatoryStandard .
+
+uc2:GDPRConstraint a owl:Class ;
+    rdfs:comment "Constraint derived from GDPR. Added in 2.0.1, replacing HIPAAConstraint."@en ;
+    rdfs:subClassOf bb:RegulatoryConstraint .
+
+uc2:HealthcareOrganization a owl:Class .
+
+uc2:InconsistencyDetected a owl:Class ;
+    rdfs:subClassOf uc2:InputDataError .
+
+uc2:KVKK a owl:Class ;
+    rdfs:label "Turkish Personal Data Protection Law No. 6698 (KVKK)"@en ;
+    rdfs:comment "Added in 2.0.1; cited by NFR-UC2-02 and specification UC-UC2-01."@en ;
+    rdfs:subClassOf uc2:RegulatoryStandard .
+
+uc2:KVKKConstraint a owl:Class ;
+    rdfs:comment "Constraint derived from KVKK. Added in 2.0.1, replacing HIPAAConstraint."@en ;
+    rdfs:subClassOf bb:RegulatoryConstraint .
+
+uc2:MedicalAssistant a owl:Class ;
+    rdfs:subClassOf uc2:HealthcareProfessional .
+
+uc2:MedicalHistory a owl:Class ;
+    rdfs:subClassOf uc2:PatientData .
+
+uc2:MedicalHistorySection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:Nurse a owl:Class ;
+    rdfs:subClassOf uc2:HealthcareProfessional .
+
+uc2:PatientInformationSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:PatientRequester a owl:Class ;
+    rdfs:subClassOf bb:Actor .
+
+uc2:PhysicalExaminationSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:PromptTemplate a owl:Class ;
+    rdfs:subClassOf uc2:Prompt .
+
+uc2:ReportGenerationPipeline a owl:Class ;
+    rdfs:subClassOf uc2:SoftwareModule .
+
+uc2:SecurityConstraint a owl:Class ;
+    rdfs:subClassOf bb:Constraint .
+
+uc2:StandardVocabulary a owl:Class ;
+    rdfs:subClassOf uc2:ClinicalTerminology .
+
+uc2:StorageAndDistributionPipeline a owl:Class ;
+    rdfs:subClassOf uc2:SoftwareModule .
+
+uc2:Symptom a owl:Class ;
+    rdfs:subClassOf uc2:PatientData .
+
+uc2:TemplateSpecification a owl:Class ;
+    rdfs:subClassOf bb:Specification .
+
+uc2:TreatmentPlan a owl:Class ;
+    rdfs:subClassOf uc2:PatientData .
+
+uc2:TreatmentPlanSection a owl:Class ;
+    rdfs:subClassOf uc2:ReportSection .
+
+uc2:UC2 a uc2:UC2_AutomatedMedicalReportGeneration,
+        owl:NamedIndividual ;
+    bb:name "UC2 Automating medical report generation using LLMs" .
+
+uc2:approvedBy a owl:ObjectProperty ;
+    rdfs:domain uc2:FinalMedicalReport ;
+    rdfs:range uc2:HealthcareProfessional .
+
+uc2:basedOnGuideline a owl:ObjectProperty ;
+    rdfs:domain uc2:MedicalReport ;
+    rdfs:range uc2:ReportGuideline .
+
+uc2:basedOnTemplate a owl:ObjectProperty ;
+    rdfs:domain uc2:MedicalReport ;
+    rdfs:range uc2:ReportTemplate .
+
+uc2:checksAgainstStandard a owl:ObjectProperty ;
+    rdfs:domain uc2:ComplianceCheck ;
+    rdfs:range uc2:RegulatoryStandard .
+
+uc2:containsSection a owl:ObjectProperty ;
+    rdfs:domain uc2:MedicalReport ;
+    rdfs:range uc2:ReportSection .
+
+uc2:detectsInputError a owl:ObjectProperty ;
+    rdfs:domain uc2:AutomatedCodeGenerationPlatform ;
+    rdfs:range uc2:InputDataError .
+
+uc2:distributedVia a owl:ObjectProperty ;
+    rdfs:domain uc2:FinalMedicalReport ;
+    rdfs:range uc2:DistributionChannel .
+
+uc2:editedBy a owl:ObjectProperty ;
+    rdfs:domain uc2:DraftMedicalReport ;
+    rdfs:range uc2:HealthcareProfessional .
+
+uc2:enforcedByPolicy a owl:ObjectProperty ;
+    rdfs:domain uc2:EHRSystem ;
+    rdfs:range uc2:AccessControlPolicy .
+
+uc2:extractedFromEHR a owl:ObjectProperty ;
+    rdfs:domain uc2:PatientData ;
+    rdfs:range uc2:EHRSystem .
+
+uc2:finalizedInto a owl:ObjectProperty ;
+    rdfs:domain uc2:DraftMedicalReport ;
+    rdfs:range uc2:FinalMedicalReport .
+
+uc2:generatesDraftReport a owl:ObjectProperty ;
+    rdfs:domain uc2:AutomatedCodeGenerationPlatform ;
+    rdfs:range uc2:DraftMedicalReport .
+
+uc2:grantsAccessTo a owl:ObjectProperty ;
+    rdfs:domain uc2:AccessControlPolicy ;
+    rdfs:range bb:Actor .
+
+uc2:hasAuditTrail a owl:ObjectProperty ;
+    rdfs:domain bb:SystemComponent ;
+    rdfs:range uc2:AuditTrail .
+
+uc2:hasComplianceStatus a owl:DatatypeProperty ;
+    rdfs:domain uc2:FinalMedicalReport ;
     rdfs:range xsd:string .
 
-:name rdf:type owl:DatatypeProperty ;
+uc2:hasEncounter a owl:ObjectProperty ;
+    rdfs:domain uc2:Patient ;
+    rdfs:range uc2:Encounter .
+
+uc2:hasFormat a owl:DatatypeProperty ;
+    rdfs:domain uc2:MedicalReport ;
     rdfs:range xsd:string .
 
-:description rdf:type owl:DatatypeProperty ;
+uc2:hasIssueSeverity a owl:DatatypeProperty ;
+    rdfs:domain uc2:ComplianceIssue ;
     rdfs:range xsd:string .
 
-:priority rdf:type owl:DatatypeProperty ;
-    rdfs:domain :Requirement ;
+uc2:hasMedicalRecord a owl:ObjectProperty ;
+    rdfs:domain uc2:Patient ;
+    rdfs:range uc2:MedicalRecord .
+
+uc2:hasModelName a owl:DatatypeProperty ;
+    rdfs:domain uc2:LLMModel ;
     rdfs:range xsd:string .
 
-:hasTimestamp rdf:type owl:DatatypeProperty ;
+uc2:hasOutputText a owl:DatatypeProperty ;
+    rdfs:domain uc2:ModelOutput ;
+    rdfs:range xsd:string .
+
+uc2:hasPatientData a owl:ObjectProperty ;
+    rdfs:domain uc2:MedicalRecord ;
+    rdfs:range uc2:PatientData .
+
+uc2:hasPromptText a owl:DatatypeProperty ;
+    rdfs:domain uc2:Prompt ;
+    rdfs:range xsd:string .
+
+uc2:hasTerminologyVersion a owl:DatatypeProperty ;
+    rdfs:domain uc2:ClinicalTerminology ;
+    rdfs:range xsd:string .
+
+uc2:hasText a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+uc2:hasTimestamp a owl:DatatypeProperty ;
     rdfs:range xsd:dateTime .
 
-:hasText rdf:type owl:DatatypeProperty ;
-    rdfs:range xsd:string .
+uc2:identifiesComplianceIssue a owl:ObjectProperty ;
+    rdfs:domain uc2:ComplianceCheck ;
+    rdfs:range uc2:ComplianceIssue .
 
-:hasFormat rdf:type owl:DatatypeProperty ;
-    rdfs:domain :MedicalReport ;
-    rdfs:range xsd:string .
+uc2:inputsPatientData a owl:ObjectProperty ;
+    rdfs:domain uc2:HealthcareProfessional ;
+    rdfs:range uc2:PatientData .
 
-:hasTerminologyVersion rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ClinicalTerminology ;
-    rdfs:range xsd:string .
+uc2:notifiesProfessional a owl:ObjectProperty ;
+    rdfs:domain uc2:ComplianceIssue ;
+    rdfs:range uc2:HealthcareProfessional .
 
-:hasComplianceStatus rdf:type owl:DatatypeProperty ;
-    rdfs:domain :FinalMedicalReport ;
-    rdfs:range xsd:string .
+uc2:promptsCorrection a owl:ObjectProperty ;
+    rdfs:domain uc2:InputDataError ;
+    rdfs:range uc2:ErrorPrompt .
 
-:hasIssueSeverity rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ComplianceIssue ;
-    rdfs:range xsd:string .
+uc2:recordsAuditEvent a owl:ObjectProperty ;
+    rdfs:domain uc2:AuditTrail ;
+    rdfs:range uc2:AuditEvent .
 
-:hasModelName rdf:type owl:DatatypeProperty ;
-    rdfs:domain :LLMModel ;
-    rdfs:range xsd:string .
+uc2:reviewedBy a owl:ObjectProperty ;
+    rdfs:domain uc2:DraftMedicalReport ;
+    rdfs:range uc2:HealthcareProfessional .
 
-:hasPromptText rdf:type owl:DatatypeProperty ;
-    rdfs:domain :Prompt ;
-    rdfs:range xsd:string .
+uc2:storedInEHR a owl:ObjectProperty ;
+    rdfs:domain uc2:MedicalRecord ;
+    rdfs:range uc2:EHRSystem .
 
-:hasOutputText rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ModelOutput ;
-    rdfs:range xsd:string .
+uc2:storedInSecureStorage a owl:ObjectProperty ;
+    rdfs:domain uc2:FinalMedicalReport ;
+    rdfs:range uc2:SecureStorage .
+
+uc2:undergoesComplianceCheck a owl:ObjectProperty ;
+    rdfs:domain uc2:FinalMedicalReport ;
+    rdfs:range uc2:ComplianceCheck .
+
+uc2:usesLLM a owl:ObjectProperty ;
+    rdfs:domain uc2:AutomatedCodeGenerationPlatform ;
+    rdfs:range uc2:LLMModel .
+
+uc2:usesPlatform a owl:ObjectProperty ;
+    rdfs:domain uc2:HealthcareProfessional ;
+    rdfs:range uc2:AutomatedCodeGenerationPlatform .
+
+uc2:usesPrompt a owl:ObjectProperty ;
+    rdfs:domain uc2:AutomatedCodeGenerationPlatform ;
+    rdfs:range uc2:Prompt .
+
+uc2:AuditEvent a owl:Class .
+
+uc2:DistributionChannel a owl:Class .
+
+uc2:Encounter a owl:Class .
+
+uc2:ErrorPrompt a owl:Class .
+
+uc2:ModelOutput a owl:Class .
+
+uc2:ReportGuideline a owl:Class .
+
+uc2:ReportTemplate a owl:Class .
+
+uc2:SecureStorage a owl:Class .
+
+uc2:UC2_AutomatedMedicalReportGeneration a owl:Class ;
+    rdfs:subClassOf bb:UseCase .
+
+uc2:AccessControlPolicy a owl:Class .
+
+uc2:AuditTrail a owl:Class .
+
+uc2:ClinicalTerminology a owl:Class .
+
+uc2:LLMModel a owl:Class .
+
+uc2:Patient a owl:Class .
+
+uc2:ReviewAction a owl:Class .
+
+uc2:ComplianceCheck a owl:Class .
+
+uc2:ComplianceIssue a owl:Class .
+
+uc2:EHRSystem a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+
+uc2:InputDataError a owl:Class .
+
+uc2:MedicalRecord a owl:Class .
+
+uc2:Prompt a owl:Class .
+
+uc2:DraftMedicalReport a owl:Class ;
+    rdfs:subClassOf uc2:MedicalReport .
+
+uc2:SoftwareModule a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+
+uc2:AutomatedCodeGenerationPlatform a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+
+uc2:RegulatoryStandard a owl:Class .
+
+uc2:FinalMedicalReport a owl:Class ;
+    rdfs:subClassOf uc2:MedicalReport .
+
+uc2:MedicalReport a owl:Class .
+
+uc2:PatientData a owl:Class .
+
+uc2:HealthcareProfessional a owl:Class ;
+    rdfs:subClassOf bb:Actor .
+
+uc2:ReportSection a owl:Class .
+

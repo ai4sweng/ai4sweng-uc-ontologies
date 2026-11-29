@@ -1,239 +1,387 @@
-@prefix :      <http://ai4sweng.eu/ontology/uc5#> .
-@prefix owl:   <http://www.w3.org/2002/07/owl#> .
-@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uc5: <http://ai4sweng.eu/ontology/uc5#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://ai4sweng.eu/ontology/uc5>
-    rdf:type owl:Ontology ;
+<http://ai4sweng.eu/ontology/uc5> a owl:Ontology ;
     rdfs:label "AI4SWENG UC5 Ontology – AI-Powered GIS Integration for Smart Energy Management (Domain-Focused)" ;
-    rdfs:comment "Domain-focused thematic ontology for UC5: AI-powered GIS integration for smart energy management. Covers contextual requirements to user story and acceptance criteria, geospatial dataset identification/validation, GIS+AI calculation module synthesis, unit and functional test generation (Playwright), CI/CD pipeline execution (GitHub Actions), test reporting, debug/fix loop, deployment, monitoring, and continuous improvement." .
+    bb:selectsCategory bb:DataQualityConstraint,
+        bb:PrivacyConstraint,
+        bb:ProcessSpecification,
+        bb:SecurityRequirement,
+        bb:TestingSpecification,
+        bb:UsabilityRequirement ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Domain-focused thematic ontology for UC5: AI-powered GIS integration for smart energy management. Covers contextual requirements to user story and acceptance criteria, geospatial dataset identification/validation, GIS+AI calculation module synthesis, unit and functional test generation (Playwright), CI/CD pipeline execution (GitHub Actions), test reporting, debug/fix loop, deployment, monitoring, and continuous improvement.",
+        "v2.0.1: imports backbone 1.1.0; adds dcterms:license (CC BY 4.0)."@en,
+        "v2.0.1: refactored from source file 'ai4sweng_uc5_ontology_v1.ttl' (v1). Schematic (backbone) terms removed from this namespace and imported from bb: instead; references rewritten to bb:. Thematic content unchanged except where noted in ttl_validation.md."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/backbone/1.1.0> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/uc5/2.0.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/uc5/2.0.1> ;
+    owl:versionInfo "2.0.1" .
 
-#################################################################
-# CLASSES (Schematic layer – aligned with UC3 style)
-#################################################################
+uc5:AIDeveloper a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-:UseCase rdf:type owl:Class .
-:Actor rdf:type owl:Class .
-:Goal rdf:type owl:Class .
-:Requirement rdf:type owl:Class .
-:FunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
-:NonFunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
-:PerformanceRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
-:ReliabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
-:SecurityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
-:UsabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
-:MaintainabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+uc5:AISysDevPlatform a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
 
-:Specification rdf:type owl:Class .
-:ProcessSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:SystemSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:ModelSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:DataSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:TestingSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:DeploymentSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+uc5:ContinuousImprovementGoal a owl:Class ;
+    rdfs:comment "Added in v2.0.1: goal stated in D9.1 Section 3 (UC5 schematic layer) but absent from the v1 Turtle file."@en ;
+    rdfs:subClassOf bb:Goal .
 
-:Constraint rdf:type owl:Class .
-:DataQualityConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
-:PrivacyConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
-:PerformanceConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
-:ReliabilityConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+uc5:DataScientist a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-:VerificationArtifact rdf:type owl:Class .
-:ValidationTest rdf:type owl:Class .
-:SystemComponent rdf:type owl:Class .
+uc5:DeploymentSpecification a owl:Class ;
+    rdfs:subClassOf bb:Specification .
 
-#################################################################
-# CLASSES (Thematic domain layer)
-#################################################################
+uc5:EfficiencyGoal a owl:Class ;
+    rdfs:comment "Added in v2.0.1: goal stated in D9.1 Section 3 (UC5 schematic layer) but absent from the v1 Turtle file."@en ;
+    rdfs:subClassOf bb:Goal .
 
-# Actors (domain)
-:EnergyAnalyst rdf:type owl:Class ; rdfs:subClassOf :Actor .
-:MobilityPlanner rdf:type owl:Class ; rdfs:subClassOf :Actor .
-:GISSoftwareEngineer rdf:type owl:Class ; rdfs:subClassOf :Actor .
-:AIDeveloper rdf:type owl:Class ; rdfs:subClassOf :Actor .
-:EnergyManagementSpecialist rdf:type owl:Class ; rdfs:subClassOf :Actor .
-:DataScientist rdf:type owl:Class ; rdfs:subClassOf :Actor .
+uc5:ElevationModel a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
 
-# Inputs and planning
-:ContextualRequirement rdf:type owl:Class ; rdfs:subClassOf :Specification .
-:UserPrompt rdf:type owl:Class .
-:UserStory rdf:type owl:Class .
-:TaskList rdf:type owl:Class .
-:AcceptanceCriteria rdf:type owl:Class .
-:TestableAcceptanceCriterion rdf:type owl:Class ; rdfs:subClassOf :AcceptanceCriteria .
+uc5:EnergyAnalyst a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-# Data integration and datasets
-:GISDataset rdf:type owl:Class .
-:GeospatialLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
-:EnergyDemandSupplyData rdf:type owl:Class .
-:MeteorologicalData rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
-:ElevationModel rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
-:InfrastructureLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
-:PopulationDensityLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+uc5:EnergyDemandForecast a owl:Class .
 
-:DatasetRequirement rdf:type owl:Class .
-:DataRequestPlan rdf:type owl:Class .
-:FilteringCriterion rdf:type owl:Class .
-:DataLakehouse rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
-:DatasetValidation rdf:type owl:Class .
-:ValidatedDataset rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+uc5:EnergyManagementSpecialist a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-# Core computation platform and models
-:AISysDevPlatform rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
-:LLMPlatform rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+uc5:EnergySupplyForecast a owl:Class .
 
-:CalculationModule rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
-:ModuleArchitecture rdf:type owl:Class .
-:Codebase rdf:type owl:Class .
+uc5:GISSoftwareEngineer a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-# Analytics and optimization concepts
-:NetworkOptimization rdf:type owl:Class .
-:RenewableEnergyAnalysis rdf:type owl:Class .
-:PredictiveModel rdf:type owl:Class .
-:EnergyDemandForecast rdf:type owl:Class .
-:EnergySupplyForecast rdf:type owl:Class .
-:DynamicResourceAllocation rdf:type owl:Class .
-:Simulation rdf:type owl:Class .
+uc5:GeospatialLayer a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
 
-# Testing & CI/CD
-:UnitTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
-:FunctionalTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
-:PlaywrightTest rdf:type owl:Class ; rdfs:subClassOf :FunctionalTest .
-:TestSuite rdf:type owl:Class .
-:TestToRequirementMapping rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+uc5:InfrastructureLayer a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
 
-:CICDPipeline rdf:type owl:Class .
-:GitHubActionWorkflow rdf:type owl:Class ; rdfs:subClassOf :CICDPipeline .
-:PipelineExecution rdf:type owl:Class .
-:TestReport rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+uc5:MaintainabilityRequirement a owl:Class ;
+    rdfs:subClassOf bb:NonFunctionalRequirement .
 
-# Debug and repair loop
-:DebugFixLoop rdf:type owl:Class .
-:BugLocalization rdf:type owl:Class .
-:FixProposal rdf:type owl:Class .
-:CodeChange rdf:type owl:Class .
+uc5:MeteorologicalData a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
 
-# Deployment & monitoring
-:Deployment rdf:type owl:Class .
-:EnergyManagementSystem rdf:type owl:Class .
-:Monitoring rdf:type owl:Class .
-:FeedbackLoop rdf:type owl:Class .
-:ContinuousImprovement rdf:type owl:Class .
-:ModelRefinement rdf:type owl:Class .
+uc5:MobilityPlanner a owl:Class ;
+    rdfs:subClassOf bb:Actor .
 
-#################################################################
-# OBJECT PROPERTIES (Schematic relations – same as UC3)
-#################################################################
+uc5:PerformanceConstraint a owl:Class ;
+    rdfs:subClassOf bb:Constraint .
 
-:involves rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Actor .
-:hasGoal rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Goal .
-:realizes rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Requirement .
+uc5:PlaywrightTest a owl:Class ;
+    rdfs:subClassOf uc5:FunctionalTest .
 
-:hasRequirement rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Requirement .
-:hasSpecification rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Specification .
+uc5:PopulationDensityLayer a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
 
-:isDerivedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :Specification .
-:constrainedBy rdf:type owl:ObjectProperty ; rdfs:domain :Specification ; rdfs:range :Constraint .
+uc5:ReliabilityConstraint a owl:Class ;
+    rdfs:subClassOf bb:Constraint .
 
-:verifiedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :VerificationArtifact .
-:validatedBy rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :ValidationTest .
+uc5:ReliabilityGoal a owl:Class ;
+    rdfs:comment "Added in v2.0.1: goal stated in D9.1 Section 3 (UC5 schematic layer) but absent from the v1 Turtle file."@en ;
+    rdfs:subClassOf bb:Goal .
 
-#################################################################
-# OBJECT PROPERTIES (Thematic relations)
-#################################################################
+uc5:ReliabilityRequirement a owl:Class ;
+    rdfs:subClassOf bb:NonFunctionalRequirement .
 
-# From prompt to user story
-:submitsPrompt rdf:type owl:ObjectProperty ; rdfs:domain :Actor ; rdfs:range :UserPrompt .
-:capturesContext rdf:type owl:ObjectProperty ; rdfs:domain :UserPrompt ; rdfs:range :ContextualRequirement .
-:generatesUserStory rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :UserStory .
-:userStoryHasTasks rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :TaskList .
-:userStoryHasAcceptanceCriteria rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :AcceptanceCriteria .
+uc5:RenewableIntegrationGoal a owl:Class ;
+    rdfs:comment "Added in v2.0.1: goal stated in D9.1 Section 3 (UC5 schematic layer) but absent from the v1 Turtle file."@en ;
+    rdfs:subClassOf bb:Goal .
 
-# Data planning and retrieval
-:identifiesDatasetNeeds rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :DatasetRequirement .
-:producesDataRequestPlan rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :DataRequestPlan .
-:hasFilteringCriterion rdf:type owl:ObjectProperty ; rdfs:domain :DataRequestPlan ; rdfs:range :FilteringCriterion .
-:executesDataRequest rdf:type owl:ObjectProperty ; rdfs:domain :DataLakehouse ; rdfs:range :DataRequestPlan .
-:validatesDataset rdf:type owl:ObjectProperty ; rdfs:domain :DataLakehouse ; rdfs:range :DatasetValidation .
-:outputsValidatedDataset rdf:type owl:ObjectProperty ; rdfs:domain :DatasetValidation ; rdfs:range :ValidatedDataset .
-:integratesWith rdf:type owl:ObjectProperty ; rdfs:domain :ValidatedDataset ; rdfs:range :EnergyDemandSupplyData .
+uc5:TestToRequirementMapping a owl:Class ;
+    rdfs:subClassOf bb:VerificationArtifact .
 
-# Code synthesis
-:producesArchitecture rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :ModuleArchitecture .
-:generatesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :Codebase .
-:implementsModule rdf:type owl:ObjectProperty ; rdfs:domain :Codebase ; rdfs:range :CalculationModule .
-:usesDataset rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :ValidatedDataset .
+uc5:TestableAcceptanceCriterion a owl:Class ;
+    rdfs:subClassOf uc5:AcceptanceCriteria .
 
-# Analytics and optimization operations
-:performsOptimization rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :NetworkOptimization .
-:performsRenewableAnalysis rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :RenewableEnergyAnalysis .
-:usesPredictiveModel rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :PredictiveModel .
-:allocatesResources rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :DynamicResourceAllocation .
-:runsSimulation rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :Simulation .
+uc5:UC5 a bb:UseCase,
+        owl:NamedIndividual ;
+    bb:description "Pipeline from contextual requirements to user story, datasets, calculation module codebase, tests and CI/CD execution, with deployment and continuous improvement for optimizing energy distribution and renewable integration." ;
+    bb:name "UC5 AI-powered GIS integration for smart energy management" .
 
-# Testing, pipeline and reporting
-:generatesUnitTests rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :UnitTest .
-:generatesFunctionalTests rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :FunctionalTest .
-:mapsTestsToCriteria rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :AcceptanceCriteria .
-:buildsTestSuite rdf:type owl:ObjectProperty ; rdfs:domain :UnitTest ; rdfs:range :TestSuite .
-:includesFunctionalTest rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :FunctionalTest .
-:definesPipeline rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :GitHubActionWorkflow .
-:executesPipeline rdf:type owl:ObjectProperty ; rdfs:domain :GitHubActionWorkflow ; rdfs:range :PipelineExecution .
-:producesTestReport rdf:type owl:ObjectProperty ; rdfs:domain :PipelineExecution ; rdfs:range :TestReport .
+uc5:UC_UC5_01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:description "Generate user story with tasks and acceptance criteria from natural-language contextual requirements; human review ensures alignment; outputs backlog items for subsequent steps." ;
+    bb:id "UC-UC5-01" ;
+    bb:name "Generate User Story from Contextual Requirements" .
 
-# Debug/fix loop
-:triggersDebugLoop rdf:type owl:ObjectProperty ; rdfs:domain :TestReport ; rdfs:range :DebugFixLoop .
-:performsBugLocalization rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :BugLocalization .
-:producesFixProposal rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :FixProposal .
-:appliesCodeChange rdf:type owl:ObjectProperty ; rdfs:domain :FixProposal ; rdfs:range :CodeChange .
-:updatesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :CodeChange ; rdfs:range :Codebase .
+uc5:UC_UC5_02 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:description "Identify required geospatial layers and filtering criteria; query data lakehouse; validate and deliver coherent datasets for code generation." ;
+    bb:id "UC-UC5-02" ;
+    bb:name "Generate and validate geospatial datasets" .
 
-# Deployment and monitoring
-:deploys rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :Deployment .
-:deploysToSystem rdf:type owl:ObjectProperty ; rdfs:domain :Deployment ; rdfs:range :EnergyManagementSystem .
-:monitors rdf:type owl:ObjectProperty ; rdfs:domain :EnergyManagementSystem ; rdfs:range :Monitoring .
-:feedsBack rdf:type owl:ObjectProperty ; rdfs:domain :Monitoring ; rdfs:range :FeedbackLoop .
-:drivesImprovement rdf:type owl:ObjectProperty ; rdfs:domain :FeedbackLoop ; rdfs:range :ContinuousImprovement .
-:refinesModel rdf:type owl:ObjectProperty ; rdfs:domain :ContinuousImprovement ; rdfs:range :ModelRefinement .
+uc5:UC_UC5_03 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:description "Synthesize validated user story into a calculation module codebase; use datasets; generate GIS and optimization logic; human checkpoints ensure correctness before testing." ;
+    bb:id "UC-UC5-03" ;
+    bb:name "Generate Calculation Module codebase" .
 
-#################################################################
-# DATA PROPERTIES
-#################################################################
+uc5:UC_UC5_04 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:description "Generate unit tests and Playwright functional tests by analyzing calculation module code and mapping acceptance criteria to tests; create CI/CD pipeline definition." ;
+    bb:id "UC-UC5-04" ;
+    bb:name "Generate Unit tests and Functional tests" .
 
-:id rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
-:name rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
-:description rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+uc5:UC_UC5_05 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:description "Execute CI/CD pipeline; produce test reports; if failures occur, trigger debug/fix loop and re-run tests." ;
+    bb:id "UC-UC5-05" ;
+    bb:name "Execute pipeline and run functional tests" .
 
-#################################################################
-# KEY INDIVIDUALS (Use case + UC specifications)
-#################################################################
+uc5:allocatesResources a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:DynamicResourceAllocation .
 
-:UC5 rdf:type :UseCase ;
-  :name "UC5 AI-powered GIS integration for smart energy management" ;
-  :description "Pipeline from contextual requirements to user story, datasets, calculation module codebase, tests and CI/CD execution, with deployment and continuous improvement for optimizing energy distribution and renewable integration." .
+uc5:appliesCodeChange a owl:ObjectProperty ;
+    rdfs:domain uc5:FixProposal ;
+    rdfs:range uc5:CodeChange .
 
-:UC_UC5_01 rdf:type :ProcessSpecification ;
-  :id "UC-UC5-01" ;
-  :name "Generate User Story from Contextual Requirements" ;
-  :description "Generate user story with tasks and acceptance criteria from natural-language contextual requirements; human review ensures alignment; outputs backlog items for subsequent steps." .
+uc5:buildsTestSuite a owl:ObjectProperty ;
+    rdfs:domain uc5:UnitTest ;
+    rdfs:range uc5:TestSuite .
 
-:UC_UC5_02 rdf:type :ProcessSpecification ;
-  :id "UC-UC5-02" ;
-  :name "Generate and validate geospatial datasets" ;
-  :description "Identify required geospatial layers and filtering criteria; query data lakehouse; validate and deliver coherent datasets for code generation." .
+uc5:capturesContext a owl:ObjectProperty ;
+    rdfs:domain uc5:UserPrompt ;
+    rdfs:range uc5:ContextualRequirement .
 
-:UC_UC5_03 rdf:type :ProcessSpecification ;
-  :id "UC-UC5-03" ;
-  :name "Generate Calculation Module codebase" ;
-  :description "Synthesize validated user story into a calculation module codebase; use datasets; generate GIS and optimization logic; human checkpoints ensure correctness before testing." .
+uc5:definesPipeline a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:GitHubActionWorkflow .
 
-:UC_UC5_04 rdf:type :ProcessSpecification ;
-  :id "UC-UC5-04" ;
-  :name "Generate Unit tests and Functional tests" ;
-  :description "Generate unit tests and Playwright functional tests by analyzing calculation module code and mapping acceptance criteria to tests; create CI/CD pipeline definition." .
+uc5:deploys a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:Deployment .
 
-:UC_UC5_05 rdf:type :ProcessSpecification ;
-  :id "UC-UC5-05" ;
-  :name "Execute pipeline and run functional tests" ;
-  :description "Execute CI/CD pipeline; produce test reports; if failures occur, trigger debug/fix loop and re-run tests." .
+uc5:deploysToSystem a owl:ObjectProperty ;
+    rdfs:domain uc5:Deployment ;
+    rdfs:range uc5:EnergyManagementSystem .
+
+uc5:drivesImprovement a owl:ObjectProperty ;
+    rdfs:domain uc5:FeedbackLoop ;
+    rdfs:range uc5:ContinuousImprovement .
+
+uc5:executesDataRequest a owl:ObjectProperty ;
+    rdfs:domain uc5:DataLakehouse ;
+    rdfs:range uc5:DataRequestPlan .
+
+uc5:executesPipeline a owl:ObjectProperty ;
+    rdfs:domain uc5:GitHubActionWorkflow ;
+    rdfs:range uc5:PipelineExecution .
+
+uc5:feedsBack a owl:ObjectProperty ;
+    rdfs:domain uc5:Monitoring ;
+    rdfs:range uc5:FeedbackLoop .
+
+uc5:generatesCodebase a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:Codebase .
+
+uc5:generatesFunctionalTests a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:FunctionalTest .
+
+uc5:generatesUnitTests a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:UnitTest .
+
+uc5:generatesUserStory a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:UserStory .
+
+uc5:hasFilteringCriterion a owl:ObjectProperty ;
+    rdfs:domain uc5:DataRequestPlan ;
+    rdfs:range uc5:FilteringCriterion .
+
+uc5:identifiesDatasetNeeds a owl:ObjectProperty ;
+    rdfs:domain uc5:UserStory ;
+    rdfs:range uc5:DatasetRequirement .
+
+uc5:implementsModule a owl:ObjectProperty ;
+    rdfs:domain uc5:Codebase ;
+    rdfs:range uc5:CalculationModule .
+
+uc5:includesFunctionalTest a owl:ObjectProperty ;
+    rdfs:domain uc5:TestSuite ;
+    rdfs:range uc5:FunctionalTest .
+
+uc5:integratesWith a owl:ObjectProperty ;
+    rdfs:domain uc5:ValidatedDataset ;
+    rdfs:range uc5:EnergyDemandSupplyData .
+
+uc5:mapsTestsToCriteria a owl:ObjectProperty ;
+    rdfs:domain uc5:TestSuite ;
+    rdfs:range uc5:AcceptanceCriteria .
+
+uc5:monitors a owl:ObjectProperty ;
+    rdfs:domain uc5:EnergyManagementSystem ;
+    rdfs:range uc5:Monitoring .
+
+uc5:outputsValidatedDataset a owl:ObjectProperty ;
+    rdfs:domain uc5:DatasetValidation ;
+    rdfs:range uc5:ValidatedDataset .
+
+uc5:performsBugLocalization a owl:ObjectProperty ;
+    rdfs:domain uc5:DebugFixLoop ;
+    rdfs:range uc5:BugLocalization .
+
+uc5:performsOptimization a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:NetworkOptimization .
+
+uc5:performsRenewableAnalysis a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:RenewableEnergyAnalysis .
+
+uc5:producesArchitecture a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:ModuleArchitecture .
+
+uc5:producesDataRequestPlan a owl:ObjectProperty ;
+    rdfs:domain uc5:LLMPlatform ;
+    rdfs:range uc5:DataRequestPlan .
+
+uc5:producesFixProposal a owl:ObjectProperty ;
+    rdfs:domain uc5:DebugFixLoop ;
+    rdfs:range uc5:FixProposal .
+
+uc5:producesTestReport a owl:ObjectProperty ;
+    rdfs:domain uc5:PipelineExecution ;
+    rdfs:range uc5:TestReport .
+
+uc5:refinesModel a owl:ObjectProperty ;
+    rdfs:domain uc5:ContinuousImprovement ;
+    rdfs:range uc5:ModelRefinement .
+
+uc5:runsSimulation a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:Simulation .
+
+uc5:submitsPrompt a owl:ObjectProperty ;
+    rdfs:domain bb:Actor ;
+    rdfs:range uc5:UserPrompt .
+
+uc5:triggersDebugLoop a owl:ObjectProperty ;
+    rdfs:domain uc5:TestReport ;
+    rdfs:range uc5:DebugFixLoop .
+
+uc5:updatesCodebase a owl:ObjectProperty ;
+    rdfs:domain uc5:CodeChange ;
+    rdfs:range uc5:Codebase .
+
+uc5:userStoryHasAcceptanceCriteria a owl:ObjectProperty ;
+    rdfs:domain uc5:UserStory ;
+    rdfs:range uc5:AcceptanceCriteria .
+
+uc5:userStoryHasTasks a owl:ObjectProperty ;
+    rdfs:domain uc5:UserStory ;
+    rdfs:range uc5:TaskList .
+
+uc5:usesDataset a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:ValidatedDataset .
+
+uc5:usesPredictiveModel a owl:ObjectProperty ;
+    rdfs:domain uc5:CalculationModule ;
+    rdfs:range uc5:PredictiveModel .
+
+uc5:validatesDataset a owl:ObjectProperty ;
+    rdfs:domain uc5:DataLakehouse ;
+    rdfs:range uc5:DatasetValidation .
+
+uc5:BugLocalization a owl:Class .
+
+uc5:CICDPipeline a owl:Class .
+
+uc5:ContextualRequirement a owl:Class ;
+    rdfs:subClassOf bb:Specification .
+
+uc5:DatasetRequirement a owl:Class .
+
+uc5:DynamicResourceAllocation a owl:Class .
+
+uc5:EnergyDemandSupplyData a owl:Class .
+
+uc5:FilteringCriterion a owl:Class .
+
+uc5:ModelRefinement a owl:Class .
+
+uc5:ModuleArchitecture a owl:Class .
+
+uc5:NetworkOptimization a owl:Class .
+
+uc5:PredictiveModel a owl:Class .
+
+uc5:RenewableEnergyAnalysis a owl:Class .
+
+uc5:Simulation a owl:Class .
+
+uc5:TaskList a owl:Class .
+
+uc5:CodeChange a owl:Class .
+
+uc5:ContinuousImprovement a owl:Class .
+
+uc5:DataLakehouse a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+
+uc5:DatasetValidation a owl:Class .
+
+uc5:Deployment a owl:Class .
+
+uc5:EnergyManagementSystem a owl:Class .
+
+uc5:FeedbackLoop a owl:Class .
+
+uc5:FixProposal a owl:Class .
+
+uc5:GitHubActionWorkflow a owl:Class ;
+    rdfs:subClassOf uc5:CICDPipeline .
+
+uc5:Monitoring a owl:Class .
+
+uc5:PipelineExecution a owl:Class .
+
+uc5:TestReport a owl:Class ;
+    rdfs:subClassOf bb:VerificationArtifact .
+
+uc5:UnitTest a owl:Class ;
+    rdfs:subClassOf bb:ValidationTest .
+
+uc5:UserPrompt a owl:Class .
+
+uc5:AcceptanceCriteria a owl:Class .
+
+uc5:Codebase a owl:Class .
+
+uc5:DataRequestPlan a owl:Class .
+
+uc5:DebugFixLoop a owl:Class .
+
+uc5:FunctionalTest a owl:Class ;
+    rdfs:subClassOf bb:ValidationTest .
+
+uc5:TestSuite a owl:Class .
+
+uc5:ValidatedDataset a owl:Class ;
+    rdfs:subClassOf uc5:GISDataset .
+
+uc5:UserStory a owl:Class .
+
+uc5:GISDataset a owl:Class .
+
+uc5:LLMPlatform a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+
+uc5:CalculationModule a owl:Class ;
+    rdfs:subClassOf bb:SystemComponent .
+

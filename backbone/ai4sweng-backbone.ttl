@@ -1,1 +1,261 @@
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ai4sweng.eu/ontology/backbone> a owl:Ontology ;
+    rdfs:label "AI4SWEng Schematic Backbone Ontology"@en ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Normative, domain-invariant schema shared by the five AI4SWEng use-case ontologies (UC1-UC5). The core tier is mandatory: every use-case module imports it unchanged and may only specialise it (subclass / subproperty / individuals), never redefine or remove it. The optional tier is a shared vocabulary of requirement, specification and constraint categories that a use-case may select. Extracted in v1.0.0 from the schematic layers that were previously duplicated in each use-case file."@en,
+        "v1.1.0: adds bb:tracesToSpec (concept -> use-case specification) and dcterms:license. No change to classes or properties."@en ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/backbone/1.0.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/backbone/1.1.0> ;
+    owl:versionInfo "1.1.0" .
+
+bb:ComplianceRequirement a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "Non-functional requirement on conformity with regulation, standards or company rules."@en .
+
+bb:DataQualityConstraint a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Constraint ;
+    skos:definition "Constraint on completeness, consistency, accuracy or validity of data."@en .
+
+bb:DataSpecification a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "A specification of data sets, formats, schemas or data flows."@en .
+
+bb:FunctionalRequirement a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:Requirement ;
+    owl:disjointWith bb:NonFunctionalRequirement ;
+    skos:definition "A requirement on what the system shall do (Req ID prefix FR-)."@en .
+
+bb:KIO a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:SystemComponent ;
+    skos:definition "A Key Innovation Output of AI4SWEng (KIO1-KIO13), a component of the engineering suite."@en .
+
+bb:ModelSpecification a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "A specification of an AI/ML model, its inputs, outputs and behaviour."@en .
+
+bb:PerformanceRequirement a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "A non-functional requirement on latency, throughput, responsiveness or resource use."@en .
+
+bb:PrivacyConstraint a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Constraint ;
+    skos:definition "Constraint on the collection, processing or transmission of personal or sensitive data."@en .
+
+bb:PrivacyRequirement a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "Non-functional requirement on the protection of personal or sensitive data."@en .
+
+bb:ProcessSpecification a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "Specification of a process or workflow; the use-case specifications UC-UCx-nn are its individuals."@en .
+
+bb:QualityRequirement a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "Non-functional requirement on the quality of produced artefacts (code, designs, reports)."@en .
+
+bb:RegulatoryConstraint a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Constraint ;
+    skos:definition "Constraint imposed by law or regulation."@en .
+
+bb:ResourceConstraint a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Constraint ;
+    skos:definition "Constraint on compute, memory, energy, area or time budgets."@en .
+
+bb:SecurityRequirement a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "Non-functional requirement on confidentiality, integrity, availability or access control."@en .
+
+bb:SecuritySpecification a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "Specification of security mechanisms and controls."@en .
+
+bb:SystemSpecification a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "A specification of the system or a component of it."@en .
+
+bb:TestingSpecification a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:Specification ;
+    skos:definition "Specification of tests, test strategy or test environment."@en .
+
+bb:UsabilityRequirement a owl:Class ;
+    bb:backboneTier "optional" ;
+    rdfs:subClassOf bb:NonFunctionalRequirement ;
+    skos:definition "Non-functional requirement on ease of use, accessibility or user interaction."@en .
+
+bb:backboneTier a owl:AnnotationProperty ;
+    rdfs:comment "'core' = mandatory in every use-case module; 'optional' = shared category a use-case may select." .
+
+bb:constrainedBy a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:Specification ;
+    rdfs:range bb:Constraint ;
+    skos:definition "A specification is bounded by a constraint."@en .
+
+bb:description a owl:DatatypeProperty ;
+    bb:backboneTier "core" ;
+    rdfs:range xsd:string ;
+    skos:definition "Free-text description."@en .
+
+bb:hasGoal a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:UseCase ;
+    rdfs:range bb:Goal ;
+    skos:definition "A use-case pursues a goal."@en .
+
+bb:hasRequirement a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:SystemComponent ;
+    rdfs:range bb:Requirement ;
+    skos:definition "A system component carries a requirement."@en .
+
+bb:hasSpecification a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:SystemComponent ;
+    rdfs:range bb:Specification ;
+    skos:definition "A system component holds a specification."@en .
+
+bb:id a owl:DatatypeProperty ;
+    bb:backboneTier "core" ;
+    rdfs:range xsd:string ;
+    skos:definition "Identifier, e.g. a Req ID or UC specification ID."@en .
+
+bb:implementedBy a owl:AnnotationProperty ;
+    rdfs:comment "Links a requirement individual to the KIO (key innovation output) named as implementing it."@en .
+
+bb:involves a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:UseCase ;
+    rdfs:range bb:Actor ;
+    skos:definition "A use-case involves an actor."@en .
+
+bb:isDerivedBy a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:Requirement ;
+    rdfs:range bb:Specification ;
+    skos:definition "A requirement is derived from a specification. (Name kept from v1 for IRI stability; reads as 'is derived from'.)"@en .
+
+bb:name a owl:DatatypeProperty ;
+    bb:backboneTier "core" ;
+    rdfs:range xsd:string ;
+    skos:definition "Human-readable name."@en .
+
+bb:priority a owl:DatatypeProperty ;
+    bb:backboneTier "optional" ;
+    rdfs:domain bb:Requirement ;
+    rdfs:range xsd:string ;
+    skos:definition "Priority as recorded in the requirement register (High/Medium/Low)."@en .
+
+bb:realizes a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:UseCase ;
+    rdfs:range bb:Requirement ;
+    skos:definition "A use-case realises a requirement of its indexed requirement set."@en .
+
+bb:refinesRequirement a owl:ObjectProperty ;
+    bb:backboneTier "optional" ;
+    rdfs:domain bb:Requirement ;
+    rdfs:range bb:Requirement ;
+    skos:definition "A requirement refines another requirement (e.g. a KIO requirement refining a UC requirement)."@en .
+
+bb:satisfiesRequirement a owl:ObjectProperty ;
+    bb:backboneTier "optional" ;
+    rdfs:range bb:Requirement ;
+    skos:definition "Something (component, KIO, artefact) satisfies a requirement."@en .
+
+bb:selectsCategory a owl:AnnotationProperty ;
+    rdfs:comment "On a use-case ontology header: an optional-tier backbone class that the use-case selects (declared in its schematic layer)."@en .
+
+bb:sourceIssue a owl:AnnotationProperty ;
+    rdfs:comment "GitHub issue URL of the requirement in the AI4SWEng requirement register."@en .
+
+bb:tracesToDirect a owl:AnnotationProperty ;
+    rdfs:comment "tracesTo, where the concept (or an explicit synonym) is named in the requirement text."@en ;
+    rdfs:subPropertyOf bb:tracesTo .
+
+bb:tracesToInferred a owl:AnnotationProperty ;
+    rdfs:comment "tracesTo, where the link was inferred from the requirement's intent; to be confirmed by the use-case owner."@en ;
+    rdfs:subPropertyOf bb:tracesTo .
+
+bb:tracesToSpec a owl:AnnotationProperty ;
+    rdfs:comment "Links a thematic concept to a use-case specification (UC-UCx-nn GitHub issue) whose actors, trigger, pre-/post-conditions, sequence, inputs, outputs or validation metrics name it. When a concept has no bb:tracesTo link, its match grade is 'spec-only'."@en .
+
+bb:validatedBy a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:SystemComponent ;
+    rdfs:range bb:ValidationTest ;
+    skos:definition "A system component is validated by a validation test."@en .
+
+bb:verifiedBy a owl:ObjectProperty ;
+    bb:backboneTier "core" ;
+    rdfs:domain bb:Requirement ;
+    rdfs:range bb:VerificationArtifact ;
+    skos:definition "A requirement is verified by a verification artefact."@en .
+
+bb:Actor a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A human role or organisation that takes part in a use-case."@en .
+
+bb:Goal a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "An intended outcome that a use-case pursues."@en .
+
+bb:ValidationTest a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A test that validates a system component (unit, integration, functional, end-to-end, ...)."@en .
+
+bb:VerificationArtifact a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "An artefact giving evidence that a requirement is met (report, mapping, analysis result)."@en .
+
+bb:tracesTo a owl:AnnotationProperty ;
+    rdfs:comment "Links a thematic (use-case) concept to an indexed requirement individual whose title, description or acceptance criteria refer to or constrain that concept."@en .
+
+bb:UseCase a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A situated scenario of use of the AI4SWEng suite, identified in the DoA (UC1-UC5). Each use-case module declares exactly one use-case individual (or subclass) and its indexed requirement set."@en .
+
+bb:SystemComponent a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A software or hardware component that carries requirements and specifications and is validated by validation tests."@en .
+
+bb:Constraint a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A restriction that bounds a specification (regulatory, privacy, resource, data quality, ...)."@en .
+
+bb:NonFunctionalRequirement a owl:Class ;
+    bb:backboneTier "core" ;
+    rdfs:subClassOf bb:Requirement ;
+    skos:definition "A requirement on a quality or property of the system (Req ID prefix NFR-)."@en .
+
+bb:Specification a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A document or structured artefact from which requirements are derived, held by system components."@en .
+
+bb:Requirement a owl:Class ;
+    bb:backboneTier "core" ;
+    skos:definition "A situated, indexed statement of need, identified by a Req ID (e.g. FR-UC4-03) in the AI4SWEng GitHub requirement register (baseline D2.6)."@en .
 
