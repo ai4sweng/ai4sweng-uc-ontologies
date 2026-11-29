@@ -1,0 +1,239 @@
+@prefix :      <http://ai4sweng.eu/ontology/uc5#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ai4sweng.eu/ontology/uc5>
+    rdf:type owl:Ontology ;
+    rdfs:label "AI4SWENG UC5 Ontology – AI-Powered GIS Integration for Smart Energy Management (Domain-Focused)" ;
+    rdfs:comment "Domain-focused thematic ontology for UC5: AI-powered GIS integration for smart energy management. Covers contextual requirements to user story and acceptance criteria, geospatial dataset identification/validation, GIS+AI calculation module synthesis, unit and functional test generation (Playwright), CI/CD pipeline execution (GitHub Actions), test reporting, debug/fix loop, deployment, monitoring, and continuous improvement." .
+
+#################################################################
+# CLASSES (Schematic layer – aligned with UC3 style)
+#################################################################
+
+:UseCase rdf:type owl:Class .
+:Actor rdf:type owl:Class .
+:Goal rdf:type owl:Class .
+:Requirement rdf:type owl:Class .
+:FunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
+:NonFunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
+:PerformanceRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:ReliabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:SecurityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:UsabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:MaintainabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+
+:Specification rdf:type owl:Class .
+:ProcessSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:SystemSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:ModelSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:DataSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:TestingSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:DeploymentSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+
+:Constraint rdf:type owl:Class .
+:DataQualityConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:PrivacyConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:PerformanceConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:ReliabilityConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+
+:VerificationArtifact rdf:type owl:Class .
+:ValidationTest rdf:type owl:Class .
+:SystemComponent rdf:type owl:Class .
+
+#################################################################
+# CLASSES (Thematic domain layer)
+#################################################################
+
+# Actors (domain)
+:EnergyAnalyst rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:MobilityPlanner rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:GISSoftwareEngineer rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:AIDeveloper rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:EnergyManagementSpecialist rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:DataScientist rdf:type owl:Class ; rdfs:subClassOf :Actor .
+
+# Inputs and planning
+:ContextualRequirement rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:UserPrompt rdf:type owl:Class .
+:UserStory rdf:type owl:Class .
+:TaskList rdf:type owl:Class .
+:AcceptanceCriteria rdf:type owl:Class .
+:TestableAcceptanceCriterion rdf:type owl:Class ; rdfs:subClassOf :AcceptanceCriteria .
+
+# Data integration and datasets
+:GISDataset rdf:type owl:Class .
+:GeospatialLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+:EnergyDemandSupplyData rdf:type owl:Class .
+:MeteorologicalData rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+:ElevationModel rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+:InfrastructureLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+:PopulationDensityLayer rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+
+:DatasetRequirement rdf:type owl:Class .
+:DataRequestPlan rdf:type owl:Class .
+:FilteringCriterion rdf:type owl:Class .
+:DataLakehouse rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:DatasetValidation rdf:type owl:Class .
+:ValidatedDataset rdf:type owl:Class ; rdfs:subClassOf :GISDataset .
+
+# Core computation platform and models
+:AISysDevPlatform rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:LLMPlatform rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+
+:CalculationModule rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:ModuleArchitecture rdf:type owl:Class .
+:Codebase rdf:type owl:Class .
+
+# Analytics and optimization concepts
+:NetworkOptimization rdf:type owl:Class .
+:RenewableEnergyAnalysis rdf:type owl:Class .
+:PredictiveModel rdf:type owl:Class .
+:EnergyDemandForecast rdf:type owl:Class .
+:EnergySupplyForecast rdf:type owl:Class .
+:DynamicResourceAllocation rdf:type owl:Class .
+:Simulation rdf:type owl:Class .
+
+# Testing & CI/CD
+:UnitTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
+:FunctionalTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
+:PlaywrightTest rdf:type owl:Class ; rdfs:subClassOf :FunctionalTest .
+:TestSuite rdf:type owl:Class .
+:TestToRequirementMapping rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+
+:CICDPipeline rdf:type owl:Class .
+:GitHubActionWorkflow rdf:type owl:Class ; rdfs:subClassOf :CICDPipeline .
+:PipelineExecution rdf:type owl:Class .
+:TestReport rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+
+# Debug and repair loop
+:DebugFixLoop rdf:type owl:Class .
+:BugLocalization rdf:type owl:Class .
+:FixProposal rdf:type owl:Class .
+:CodeChange rdf:type owl:Class .
+
+# Deployment & monitoring
+:Deployment rdf:type owl:Class .
+:EnergyManagementSystem rdf:type owl:Class .
+:Monitoring rdf:type owl:Class .
+:FeedbackLoop rdf:type owl:Class .
+:ContinuousImprovement rdf:type owl:Class .
+:ModelRefinement rdf:type owl:Class .
+
+#################################################################
+# OBJECT PROPERTIES (Schematic relations – same as UC3)
+#################################################################
+
+:involves rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Actor .
+:hasGoal rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Goal .
+:realizes rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Requirement .
+
+:hasRequirement rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Requirement .
+:hasSpecification rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Specification .
+
+:isDerivedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :Specification .
+:constrainedBy rdf:type owl:ObjectProperty ; rdfs:domain :Specification ; rdfs:range :Constraint .
+
+:verifiedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :VerificationArtifact .
+:validatedBy rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :ValidationTest .
+
+#################################################################
+# OBJECT PROPERTIES (Thematic relations)
+#################################################################
+
+# From prompt to user story
+:submitsPrompt rdf:type owl:ObjectProperty ; rdfs:domain :Actor ; rdfs:range :UserPrompt .
+:capturesContext rdf:type owl:ObjectProperty ; rdfs:domain :UserPrompt ; rdfs:range :ContextualRequirement .
+:generatesUserStory rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :UserStory .
+:userStoryHasTasks rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :TaskList .
+:userStoryHasAcceptanceCriteria rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :AcceptanceCriteria .
+
+# Data planning and retrieval
+:identifiesDatasetNeeds rdf:type owl:ObjectProperty ; rdfs:domain :UserStory ; rdfs:range :DatasetRequirement .
+:producesDataRequestPlan rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :DataRequestPlan .
+:hasFilteringCriterion rdf:type owl:ObjectProperty ; rdfs:domain :DataRequestPlan ; rdfs:range :FilteringCriterion .
+:executesDataRequest rdf:type owl:ObjectProperty ; rdfs:domain :DataLakehouse ; rdfs:range :DataRequestPlan .
+:validatesDataset rdf:type owl:ObjectProperty ; rdfs:domain :DataLakehouse ; rdfs:range :DatasetValidation .
+:outputsValidatedDataset rdf:type owl:ObjectProperty ; rdfs:domain :DatasetValidation ; rdfs:range :ValidatedDataset .
+:integratesWith rdf:type owl:ObjectProperty ; rdfs:domain :ValidatedDataset ; rdfs:range :EnergyDemandSupplyData .
+
+# Code synthesis
+:producesArchitecture rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :ModuleArchitecture .
+:generatesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :Codebase .
+:implementsModule rdf:type owl:ObjectProperty ; rdfs:domain :Codebase ; rdfs:range :CalculationModule .
+:usesDataset rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :ValidatedDataset .
+
+# Analytics and optimization operations
+:performsOptimization rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :NetworkOptimization .
+:performsRenewableAnalysis rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :RenewableEnergyAnalysis .
+:usesPredictiveModel rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :PredictiveModel .
+:allocatesResources rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :DynamicResourceAllocation .
+:runsSimulation rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :Simulation .
+
+# Testing, pipeline and reporting
+:generatesUnitTests rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :UnitTest .
+:generatesFunctionalTests rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :FunctionalTest .
+:mapsTestsToCriteria rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :AcceptanceCriteria .
+:buildsTestSuite rdf:type owl:ObjectProperty ; rdfs:domain :UnitTest ; rdfs:range :TestSuite .
+:includesFunctionalTest rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :FunctionalTest .
+:definesPipeline rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :GitHubActionWorkflow .
+:executesPipeline rdf:type owl:ObjectProperty ; rdfs:domain :GitHubActionWorkflow ; rdfs:range :PipelineExecution .
+:producesTestReport rdf:type owl:ObjectProperty ; rdfs:domain :PipelineExecution ; rdfs:range :TestReport .
+
+# Debug/fix loop
+:triggersDebugLoop rdf:type owl:ObjectProperty ; rdfs:domain :TestReport ; rdfs:range :DebugFixLoop .
+:performsBugLocalization rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :BugLocalization .
+:producesFixProposal rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :FixProposal .
+:appliesCodeChange rdf:type owl:ObjectProperty ; rdfs:domain :FixProposal ; rdfs:range :CodeChange .
+:updatesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :CodeChange ; rdfs:range :Codebase .
+
+# Deployment and monitoring
+:deploys rdf:type owl:ObjectProperty ; rdfs:domain :CalculationModule ; rdfs:range :Deployment .
+:deploysToSystem rdf:type owl:ObjectProperty ; rdfs:domain :Deployment ; rdfs:range :EnergyManagementSystem .
+:monitors rdf:type owl:ObjectProperty ; rdfs:domain :EnergyManagementSystem ; rdfs:range :Monitoring .
+:feedsBack rdf:type owl:ObjectProperty ; rdfs:domain :Monitoring ; rdfs:range :FeedbackLoop .
+:drivesImprovement rdf:type owl:ObjectProperty ; rdfs:domain :FeedbackLoop ; rdfs:range :ContinuousImprovement .
+:refinesModel rdf:type owl:ObjectProperty ; rdfs:domain :ContinuousImprovement ; rdfs:range :ModelRefinement .
+
+#################################################################
+# DATA PROPERTIES
+#################################################################
+
+:id rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:name rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:description rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+
+#################################################################
+# KEY INDIVIDUALS (Use case + UC specifications)
+#################################################################
+
+:UC5 rdf:type :UseCase ;
+  :name "UC5 AI-powered GIS integration for smart energy management" ;
+  :description "Pipeline from contextual requirements to user story, datasets, calculation module codebase, tests and CI/CD execution, with deployment and continuous improvement for optimizing energy distribution and renewable integration." .
+
+:UC_UC5_01 rdf:type :ProcessSpecification ;
+  :id "UC-UC5-01" ;
+  :name "Generate User Story from Contextual Requirements" ;
+  :description "Generate user story with tasks and acceptance criteria from natural-language contextual requirements; human review ensures alignment; outputs backlog items for subsequent steps." .
+
+:UC_UC5_02 rdf:type :ProcessSpecification ;
+  :id "UC-UC5-02" ;
+  :name "Generate and validate geospatial datasets" ;
+  :description "Identify required geospatial layers and filtering criteria; query data lakehouse; validate and deliver coherent datasets for code generation." .
+
+:UC_UC5_03 rdf:type :ProcessSpecification ;
+  :id "UC-UC5-03" ;
+  :name "Generate Calculation Module codebase" ;
+  :description "Synthesize validated user story into a calculation module codebase; use datasets; generate GIS and optimization logic; human checkpoints ensure correctness before testing." .
+
+:UC_UC5_04 rdf:type :ProcessSpecification ;
+  :id "UC-UC5-04" ;
+  :name "Generate Unit tests and Functional tests" ;
+  :description "Generate unit tests and Playwright functional tests by analyzing calculation module code and mapping acceptance criteria to tests; create CI/CD pipeline definition." .
+
+:UC_UC5_05 rdf:type :ProcessSpecification ;
+  :id "UC-UC5-05" ;
+  :name "Execute pipeline and run functional tests" ;
+  :description "Execute CI/CD pipeline; produce test reports; if failures occur, trigger debug/fix loop and re-run tests." .

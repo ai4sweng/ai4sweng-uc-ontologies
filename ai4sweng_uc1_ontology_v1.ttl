@@ -1,0 +1,198 @@
+@prefix :      <http://ai4sweng.eu/ontology/uc1#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ai4sweng.eu/ontology/uc1>
+    rdf:type owl:Ontology ;
+    rdfs:label "AI4SWENG UC1 Ontology – Optimising SDLC Using Large Language Models (Domain-Focused)" ;
+    rdfs:comment "Domain-focused thematic ontology for UC1: LLM/NLP-supported SDLC optimization. Covers natural-language specification to requirements and development issues, validation, labeling/estimation, automated test generation (unit, integration, end-to-end), test-to-requirement mapping, execution reporting, failure-driven fix loop, and compliance plus energy-efficient coding practices." .
+
+#################################################################
+# CLASSES (Schematic layer – aligned with UC3/UC5 style)
+#################################################################
+
+:UseCase rdf:type owl:Class .
+:Actor rdf:type owl:Class .
+:Goal rdf:type owl:Class .
+:Requirement rdf:type owl:Class .
+:FunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
+:NonFunctionalRequirement rdf:type owl:Class ; rdfs:subClassOf :Requirement .
+:PerformanceRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:SecurityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:UsabilityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:ComplianceRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:EnergyEfficiencyRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+:QualityRequirement rdf:type owl:Class ; rdfs:subClassOf :NonFunctionalRequirement .
+
+:Specification rdf:type owl:Class .
+:ProcessSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:SystemSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:ModelSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:DataSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:TestingSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:ProjectManagementSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+
+:Constraint rdf:type owl:Class .
+:CompanyStandardConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:RegulatoryConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:EnergyBudgetConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+:DataQualityConstraint rdf:type owl:Class ; rdfs:subClassOf :Constraint .
+
+:VerificationArtifact rdf:type owl:Class .
+:ValidationTest rdf:type owl:Class .
+:SystemComponent rdf:type owl:Class .
+
+#################################################################
+# CLASSES (Thematic domain layer)
+#################################################################
+
+:SoftwareDeveloper rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:ProjectManager rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:QAEngineer rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:DevOpsEngineer rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:SoftwareArchitect rdf:type owl:Class ; rdfs:subClassOf :Actor .
+:ProductOwner rdf:type owl:Class ; rdfs:subClassOf :Actor .
+
+:NaturalLanguageSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:CustomerRequest rdf:type owl:Class ; rdfs:subClassOf :NaturalLanguageSpecification .
+:ChangeRequest rdf:type owl:Class ; rdfs:subClassOf :NaturalLanguageSpecification .
+:IssueReport rdf:type owl:Class ; rdfs:subClassOf :NaturalLanguageSpecification .
+
+:SoftwareRequirementsSpecification rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:ValidatedRequirementsRepository rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:ValidationReport rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+
+:DevelopmentIssue rdf:type owl:Class .
+:IssueRepository rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:IssueMetadata rdf:type owl:Class .
+:IssueLabel rdf:type owl:Class .
+:EffortEstimate rdf:type owl:Class .
+
+:SDLCProcess rdf:type owl:Class .
+:RequirementsEngineering rdf:type owl:Class ; rdfs:subClassOf :SDLCProcess .
+:Implementation rdf:type owl:Class ; rdfs:subClassOf :SDLCProcess .
+:Testing rdf:type owl:Class ; rdfs:subClassOf :SDLCProcess .
+:Deployment rdf:type owl:Class ; rdfs:subClassOf :SDLCProcess .
+
+:LLMPlatform rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:NLPProcessor rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:HumanInTheLoopReview rdf:type owl:Class .
+:QualityAssurancePolicy rdf:type owl:Class ; rdfs:subClassOf :Specification .
+:EnergyEfficientCodingPractice rdf:type owl:Class ; rdfs:subClassOf :Specification .
+
+:Codebase rdf:type owl:Class .
+:TargetRepository rdf:type owl:Class ; rdfs:subClassOf :SystemComponent .
+:SoftwareModule rdf:type owl:Class .
+
+:UnitTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
+:IntegrationTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
+:EndToEndTest rdf:type owl:Class ; rdfs:subClassOf :ValidationTest .
+:TestSuite rdf:type owl:Class .
+:TestToRequirementMapping rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+:TestExecution rdf:type owl:Class .
+:TestExecutionReport rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+:CoverageReport rdf:type owl:Class ; rdfs:subClassOf :VerificationArtifact .
+
+:Failure rdf:type owl:Class .
+:DebugFixLoop rdf:type owl:Class .
+:BugLocalization rdf:type owl:Class .
+:FixProposal rdf:type owl:Class .
+:CodeChange rdf:type owl:Class .
+
+:CompanyGuideline rdf:type owl:Class .
+:DocumentationStandard rdf:type owl:Class ; rdfs:subClassOf :CompanyGuideline .
+:CodingStandard rdf:type owl:Class ; rdfs:subClassOf :CompanyGuideline .
+
+#################################################################
+# OBJECT PROPERTIES (Schematic relations – same as UC3/UC5)
+#################################################################
+
+:involves rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Actor .
+:hasGoal rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Goal .
+:realizes rdf:type owl:ObjectProperty ; rdfs:domain :UseCase ; rdfs:range :Requirement .
+
+:hasRequirement rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Requirement .
+:hasSpecification rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :Specification .
+
+:isDerivedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :Specification .
+:constrainedBy rdf:type owl:ObjectProperty ; rdfs:domain :Specification ; rdfs:range :Constraint .
+
+:verifiedBy rdf:type owl:ObjectProperty ; rdfs:domain :Requirement ; rdfs:range :VerificationArtifact .
+:validatedBy rdf:type owl:ObjectProperty ; rdfs:domain :SystemComponent ; rdfs:range :ValidationTest .
+
+#################################################################
+# OBJECT PROPERTIES (Thematic relations)
+#################################################################
+
+:submitsSpecification rdf:type owl:ObjectProperty ; rdfs:domain :Actor ; rdfs:range :NaturalLanguageSpecification .
+:parses rdf:type owl:ObjectProperty ; rdfs:domain :NLPProcessor ; rdfs:range :NaturalLanguageSpecification .
+:generatesSRS rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :SoftwareRequirementsSpecification .
+:producesRequirement rdf:type owl:ObjectProperty ; rdfs:domain :SoftwareRequirementsSpecification ; rdfs:range :Requirement .
+:storesValidatedRequirements rdf:type owl:ObjectProperty ; rdfs:domain :ValidatedRequirementsRepository ; rdfs:range :Requirement .
+:producesValidationReport rdf:type owl:ObjectProperty ; rdfs:domain :ValidatedRequirementsRepository ; rdfs:range :ValidationReport .
+
+:generatesIssue rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :DevelopmentIssue .
+:storesIssue rdf:type owl:ObjectProperty ; rdfs:domain :IssueRepository ; rdfs:range :DevelopmentIssue .
+:hasMetadata rdf:type owl:ObjectProperty ; rdfs:domain :DevelopmentIssue ; rdfs:range :IssueMetadata .
+:hasLabel rdf:type owl:ObjectProperty ; rdfs:domain :IssueMetadata ; rdfs:range :IssueLabel .
+:hasEffortEstimate rdf:type owl:ObjectProperty ; rdfs:domain :IssueMetadata ; rdfs:range :EffortEstimate .
+
+:reviewedBy rdf:type owl:ObjectProperty ; rdfs:domain :SoftwareRequirementsSpecification ; rdfs:range :HumanInTheLoopReview .
+:approves rdf:type owl:ObjectProperty ; rdfs:domain :Actor ; rdfs:range :HumanInTheLoopReview .
+
+:targetsRepository rdf:type owl:ObjectProperty ; rdfs:domain :NaturalLanguageSpecification ; rdfs:range :TargetRepository .
+:targetsModule rdf:type owl:ObjectProperty ; rdfs:domain :NaturalLanguageSpecification ; rdfs:range :SoftwareModule .
+
+:analyzesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :Codebase .
+:generatesUnitTest rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :UnitTest .
+:generatesIntegrationTest rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :IntegrationTest .
+:generatesEndToEndTest rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :EndToEndTest .
+
+:buildsTestSuite rdf:type owl:ObjectProperty ; rdfs:domain :UnitTest ; rdfs:range :TestSuite .
+:includesIntegrationTest rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :IntegrationTest .
+:includesEndToEndTest rdf:type owl:ObjectProperty ; rdfs:domain :TestSuite ; rdfs:range :EndToEndTest .
+
+:mapsTestsToRequirements rdf:type owl:ObjectProperty ; rdfs:domain :TestToRequirementMapping ; rdfs:range :Requirement .
+:producesMapping rdf:type owl:ObjectProperty ; rdfs:domain :LLMPlatform ; rdfs:range :TestToRequirementMapping .
+
+:executesTests rdf:type owl:ObjectProperty ; rdfs:domain :TestExecution ; rdfs:range :TestSuite .
+:producesExecutionReport rdf:type owl:ObjectProperty ; rdfs:domain :TestExecution ; rdfs:range :TestExecutionReport .
+:producesCoverageReport rdf:type owl:ObjectProperty ; rdfs:domain :TestExecution ; rdfs:range :CoverageReport .
+
+:reportsFailure rdf:type owl:ObjectProperty ; rdfs:domain :TestExecutionReport ; rdfs:range :Failure .
+:triggersDebugLoop rdf:type owl:ObjectProperty ; rdfs:domain :Failure ; rdfs:range :DebugFixLoop .
+:performsBugLocalization rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :BugLocalization .
+:producesFixProposal rdf:type owl:ObjectProperty ; rdfs:domain :DebugFixLoop ; rdfs:range :FixProposal .
+:appliesCodeChange rdf:type owl:ObjectProperty ; rdfs:domain :FixProposal ; rdfs:range :CodeChange .
+:updatesCodebase rdf:type owl:ObjectProperty ; rdfs:domain :CodeChange ; rdfs:range :Codebase .
+
+:mustComplyWith rdf:type owl:ObjectProperty ; rdfs:domain :SoftwareRequirementsSpecification ; rdfs:range :CompanyGuideline .
+:mustFollowEnergyPractice rdf:type owl:ObjectProperty ; rdfs:domain :Codebase ; rdfs:range :EnergyEfficientCodingPractice .
+
+#################################################################
+# DATA PROPERTIES
+#################################################################
+
+:id rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:name rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:description rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+
+#################################################################
+# KEY INDIVIDUALS (Use case + UC specifications)
+#################################################################
+
+:UC1 rdf:type :UseCase ;
+  :name "UC1 Optimising SDLC using LLMs" ;
+  :description "Automate SDLC steps: generate structured requirements and development issues from natural language, validate outputs, automate unit/integration/end-to-end test generation and execution, support compliance and energy-efficient coding practices." .
+
+:UC_UC1_01 rdf:type :ProcessSpecification ;
+  :id "UC-UC1-01" ;
+  :name "Generate Requirements and Development Issues from Natural-Language Specification" ;
+  :description "Transform natural-language specifications into formal requirements, architecture-level plans and structured development issues; include human review, requirements validation and export." .
+
+:UC_UC1_02 rdf:type :ProcessSpecification ;
+  :id "UC-UC1-02" ;
+  :name "Automated Generation of Unit, Integration and End-to-End Tests" ;
+  :description "Generate unit, integration and end-to-end tests from validated requirements and target code; produce test-to-requirement mapping and execution report; trigger debug/fix loop on failures." .
