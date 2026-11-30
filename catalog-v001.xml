@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Resolves AI4SWEng version IRIs to the local files, so Protégé/ROBOT can load the imports offline. -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-  <uri name="http://ai4sweng.eu/ontology/backbone/1.1.0" uri="ai4sweng-backbone.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/uc1/2.0.1" uri="ai4sweng-uc1.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/uc2/2.0.1" uri="ai4sweng-uc2.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/uc3/5.0.1" uri="ai4sweng-uc3.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/uc4/2.0.1" uri="ai4sweng-uc4.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/uc5/2.0.1" uri="ai4sweng-uc5.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/alignment/0.2.0" uri="ai4sweng-alignment-proposed.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/requirements/1.1.0" uri="ai4sweng-requirements.ttl"/>
-  <uri name="http://ai4sweng.eu/ontology/worked-example/1.1.1" uri="ai4sweng-worked-example.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/backbone/1.1.0" uri="backbone/ai4sweng-backbone.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/uc1/2.0.1" uri="use-cases/ai4sweng-uc1.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/uc2/2.0.1" uri="use-cases/ai4sweng-uc2.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/uc3/5.0.1" uri="use-cases/ai4sweng-uc3.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/uc4/2.0.1" uri="use-cases/ai4sweng-uc4.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/uc5/2.0.1" uri="use-cases/ai4sweng-uc5.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/requirements/1.1.0" uri="requirements/ai4sweng-requirements.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/alignment/0.2.0" uri="alignment/ai4sweng-alignment-proposed.ttl"/>
+  <uri name="http://ai4sweng.eu/ontology/worked-example/1.1.1" uri="worked-example/ai4sweng-worked-example.ttl"/>
 </catalog>
