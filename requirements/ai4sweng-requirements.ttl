@@ -1,0 +1,1835 @@
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix kio: <http://ai4sweng.eu/kio#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix req: <http://ai4sweng.eu/requirements#> .
+@prefix spec: <http://ai4sweng.eu/specifications#> .
+@prefix uc1: <http://ai4sweng.eu/ontology/uc1#> .
+@prefix uc2: <http://ai4sweng.eu/ontology/uc2#> .
+@prefix uc3: <http://ai4sweng.eu/ontology/uc3#> .
+@prefix uc4: <http://ai4sweng.eu/ontology/uc4#> .
+@prefix uc5: <http://ai4sweng.eu/ontology/uc5#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ai4sweng.eu/ontology/requirements> a owl:Ontology ;
+    rdfs:label "AI4SWEng indexed UC requirement sets and concept traceability"@en ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "Individuals for the 87 UC requirements in the GitHub register (UC1-UC5 exports), the bb:realizes links from each use-case individual, KIO links taken from each issue's Dependency field (bb:implementedBy), and bb:tracesToDirect / bb:tracesToInferred links from thematic leaf concepts (see uc_traceability.csv). KIO requirement sets are not yet included."@en,
+        "NFR category types (e.g. bb:UsabilityRequirement) are assigned from the requirement title and description; they are an editorial classification to be confirmed by the use-case owners."@en,
+        "v1.1.0: adds the 16 use-case specifications (UC-UCx-nn GitHub issues) as bb:ProcessSpecification individuals; req bb:isDerivedBy spec from each specification's 'Related Requirement(s)' field; concept bb:tracesToSpec spec links (grade spec-only where no requirement link exists); UC2 regulatory concepts updated."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/uc1/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc2/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc3/5.0.1>,
+        <http://ai4sweng.eu/ontology/uc4/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc5/2.0.1> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/requirements/1.0.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/requirements/1.1.0> ;
+    owl:versionInfo "1.1.0" .
+
+uc1:BugLocalization bb:tracesToSpec spec:UC-UC1-03 .
+
+uc1:ChangeRequest bb:tracesToInferred req:FR-UC1-08 .
+
+uc1:CodeChange bb:tracesToInferred req:FR-UC1-30,
+        req:FR-UC1-31 ;
+    bb:tracesToSpec spec:UC-UC1-03 .
+
+uc1:Codebase bb:tracesToDirect req:FR-UC1-03,
+        req:FR-UC1-04,
+        req:FR-UC1-29,
+        req:FR-UC1-30,
+        req:FR-UC1-31 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:CodingStandard bb:tracesToDirect req:FR-UC1-20,
+        req:FR-UC1-26 ;
+    bb:tracesToInferred req:FR-UC1-27 .
+
+uc1:CompanyStandardConstraint bb:tracesToInferred req:FR-UC1-26,
+        req:FR-UC1-27 .
+
+uc1:ComplianceGoal bb:tracesToDirect req:FR-UC1-27,
+        req:FR-UC1-29,
+        req:FR-UC1-33 ;
+    bb:tracesToInferred req:NFR-UC1-03 ;
+    bb:tracesToSpec spec:UC-UC1-04 .
+
+uc1:ConsistencyGoal bb:tracesToDirect req:FR-UC1-25,
+        req:FR-UC1-26 .
+
+uc1:CoverageReport bb:tracesToInferred req:FR-UC1-23 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:CustomerRequest bb:tracesToDirect req:NFR-UC1-01 ;
+    bb:tracesToInferred req:FR-UC1-08 ;
+    bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:DebugFixLoop bb:tracesToSpec spec:UC-UC1-03,
+        spec:UC-UC1-04 .
+
+uc1:Deployment bb:tracesToDirect req:FR-UC1-30,
+        req:FR-UC1-35,
+        req:NFR-UC1-01 ;
+    bb:tracesToSpec spec:UC-UC1-04 .
+
+uc1:DevOpsEngineer bb:tracesToInferred req:FR-UC1-30,
+        req:FR-UC1-35 ;
+    bb:tracesToSpec spec:UC-UC1-04 .
+
+uc1:DevelopmentIssue bb:tracesToDirect req:FR-UC1-11,
+        req:FR-UC1-12,
+        req:FR-UC1-14,
+        req:FR-UC1-15,
+        req:FR-UC1-16,
+        req:FR-UC1-18 ;
+    bb:tracesToSpec spec:UC-UC1-01,
+        spec:UC-UC1-02 .
+
+uc1:DocumentationStandard bb:tracesToInferred req:FR-UC1-24,
+        req:FR-UC1-25,
+        req:NFR-UC1-03 .
+
+uc1:EfficiencyGoal bb:tracesToSpec spec:UC-UC1-02,
+        spec:UC-UC1-04 .
+
+uc1:EffortEstimate bb:tracesToDirect req:FR-UC1-03 ;
+    bb:tracesToInferred req:FR-UC1-10 ;
+    bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:EndToEndTest bb:tracesToDirect req:FR-UC1-12,
+        req:FR-UC1-23,
+        req:FR-UC1-28 .
+
+uc1:EnergyBudgetConstraint bb:tracesToInferred req:FR-UC1-31,
+        req:FR-UC1-32,
+        req:FR-UC1-35 ;
+    bb:tracesToSpec spec:UC-UC1-04 .
+
+uc1:EnergyEfficiencyRequirement bb:tracesToDirect req:FR-UC1-01,
+        req:FR-UC1-19 .
+
+uc1:EnergyEfficientCodingPractice bb:tracesToDirect req:FR-UC1-19 .
+
+uc1:EnergySavingGoal bb:tracesToDirect req:FR-UC1-01,
+        req:FR-UC1-19,
+        req:FR-UC1-31,
+        req:FR-UC1-32,
+        req:FR-UC1-35 ;
+    bb:tracesToSpec spec:UC-UC1-04 .
+
+uc1:Failure bb:tracesToDirect req:FR-UC1-29 ;
+    bb:tracesToInferred req:FR-UC1-31 ;
+    bb:tracesToSpec spec:UC-UC1-03 .
+
+uc1:FixProposal bb:tracesToSpec spec:UC-UC1-03 .
+
+uc1:HumanInTheLoopReview bb:tracesToDirect req:FR-UC1-11,
+        req:FR-UC1-14,
+        req:FR-UC1-20 ;
+    bb:tracesToSpec spec:UC-UC1-01,
+        spec:UC-UC1-02,
+        spec:UC-UC1-03 .
+
+uc1:Implementation bb:tracesToInferred req:FR-UC1-13,
+        req:FR-UC1-18 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:IntegrationTest bb:tracesToDirect req:FR-UC1-12,
+        req:FR-UC1-23,
+        req:FR-UC1-28 ;
+    bb:tracesToSpec spec:UC-UC1-02,
+        spec:UC-UC1-03 .
+
+uc1:IssueLabel bb:tracesToDirect req:FR-UC1-03,
+        req:FR-UC1-05 ;
+    bb:tracesToInferred req:FR-UC1-10 ;
+    bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:IssueMetadata bb:tracesToDirect req:FR-UC1-10 ;
+    bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:IssueReport bb:tracesToInferred req:FR-UC1-03 .
+
+uc1:IssueRepository bb:tracesToInferred req:FR-UC1-04 .
+
+uc1:LLMPlatform bb:tracesToDirect req:FR-UC1-11,
+        req:FR-UC1-18,
+        req:FR-UC1-23,
+        req:FR-UC1-24 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:NLPProcessor bb:tracesToInferred req:FR-UC1-08 .
+
+uc1:ProductOwner bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:ProjectManagementSpecification bb:tracesToInferred req:FR-UC1-10,
+        req:FR-UC1-15 .
+
+uc1:ProjectManager bb:tracesToDirect req:FR-UC1-08,
+        req:FR-UC1-09,
+        req:FR-UC1-10,
+        req:FR-UC1-14 ;
+    bb:tracesToSpec spec:UC-UC1-01,
+        spec:UC-UC1-04 .
+
+uc1:QAEngineer bb:tracesToSpec spec:UC-UC1-02,
+        spec:UC-UC1-04 .
+
+uc1:QualityAssurancePolicy bb:tracesToInferred req:FR-UC1-22 .
+
+uc1:RequirementsEngineering bb:tracesToInferred req:FR-UC1-08,
+        req:FR-UC1-09 .
+
+uc1:SoftwareArchitect bb:tracesToInferred req:FR-UC1-09 ;
+    bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:SoftwareDeveloper bb:tracesToDirect req:FR-UC1-20 ;
+    bb:tracesToSpec spec:UC-UC1-01,
+        spec:UC-UC1-02,
+        spec:UC-UC1-03 .
+
+uc1:SoftwareModule bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:SoftwareRequirementsSpecification bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:TargetRepository bb:tracesToInferred req:FR-UC1-04 .
+
+uc1:TestExecution bb:tracesToDirect req:FR-UC1-28 .
+
+uc1:TestExecutionReport bb:tracesToDirect req:FR-UC1-28,
+        req:FR-UC1-34 .
+
+uc1:TestSuite bb:tracesToInferred req:FR-UC1-12 ;
+    bb:tracesToSpec spec:UC-UC1-03 .
+
+uc1:TestToRequirementMapping bb:tracesToDirect req:FR-UC1-12 ;
+    bb:tracesToInferred req:FR-UC1-34 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:Testing bb:tracesToInferred req:FR-UC1-28 .
+
+uc1:UC1 bb:realizes req:FR-UC1-01,
+        req:FR-UC1-02,
+        req:FR-UC1-03,
+        req:FR-UC1-04,
+        req:FR-UC1-05,
+        req:FR-UC1-06,
+        req:FR-UC1-07,
+        req:FR-UC1-08,
+        req:FR-UC1-09,
+        req:FR-UC1-10,
+        req:FR-UC1-11,
+        req:FR-UC1-12,
+        req:FR-UC1-13,
+        req:FR-UC1-14,
+        req:FR-UC1-15,
+        req:FR-UC1-16,
+        req:FR-UC1-17,
+        req:FR-UC1-18,
+        req:FR-UC1-19,
+        req:FR-UC1-20,
+        req:FR-UC1-21,
+        req:FR-UC1-22,
+        req:FR-UC1-23,
+        req:FR-UC1-24,
+        req:FR-UC1-25,
+        req:FR-UC1-26,
+        req:FR-UC1-27,
+        req:FR-UC1-28,
+        req:FR-UC1-29,
+        req:FR-UC1-30,
+        req:FR-UC1-31,
+        req:FR-UC1-32,
+        req:FR-UC1-33,
+        req:FR-UC1-34,
+        req:FR-UC1-35,
+        req:NFR-UC1-01,
+        req:NFR-UC1-02,
+        req:NFR-UC1-03 .
+
+uc1:UnitTest bb:tracesToDirect req:FR-UC1-12,
+        req:FR-UC1-23,
+        req:FR-UC1-28 ;
+    bb:tracesToSpec spec:UC-UC1-02 .
+
+uc1:ValidatedRequirementsRepository bb:tracesToSpec spec:UC-UC1-01 .
+
+uc1:ValidationReport bb:tracesToInferred req:FR-UC1-05 .
+
+uc2:AccessControlPolicy bb:tracesToDirect req:FR-UC2-01,
+        req:NFR-UC2-02 .
+
+uc2:AccuracyGoal bb:tracesToInferred req:FR-UC2-04 .
+
+uc2:ApprovalAction bb:tracesToDirect req:FR-UC2-08 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:AuditEvent bb:tracesToDirect req:FR-UC2-07,
+        req:NFR-UC2-03 .
+
+uc2:AuditTrail bb:tracesToDirect req:FR-UC2-07,
+        req:NFR-UC2-03 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:AuthorizedProvider bb:tracesToInferred req:FR-UC2-01 .
+
+uc2:AutomatedCodeGenerationPlatform bb:tracesToInferred req:FR-UC2-06 .
+
+uc2:ChiefComplaintSection bb:tracesToInferred req:FR-UC2-05 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:ComplianceCheck bb:tracesToDirect req:FR-UC2-07 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:ComplianceCheckPipeline bb:tracesToInferred req:FR-UC2-07 .
+
+uc2:ComplianceGoal bb:tracesToInferred req:FR-UC2-07,
+        req:NFR-UC2-02 .
+
+uc2:ComplianceIssue bb:tracesToInferred req:FR-UC2-07,
+        req:FR-UC2-10 .
+
+uc2:ComplianceSpecification bb:tracesToInferred req:FR-UC2-07 .
+
+uc2:ConsistencyGoal bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:DataIngestionPipeline bb:tracesToInferred req:FR-UC2-03,
+        req:FR-UC2-04 ;
+    bb:tracesToSpec spec:UC-UC2-03 .
+
+uc2:DiagnosisSection bb:tracesToInferred req:FR-UC2-05 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:DiagnosticResultsSection bb:tracesToInferred req:FR-UC2-05 .
+
+uc2:DiagnosticTestResult bb:tracesToDirect req:FR-UC2-05 ;
+    bb:tracesToInferred req:FR-UC2-06 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:DistributionChannel bb:tracesToDirect req:FR-UC2-08,
+        req:FR-UC2-09 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:Doctor bb:tracesToDirect req:FR-UC2-06 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:DraftMedicalReport bb:tracesToDirect req:FR-UC2-06,
+        req:FR-UC2-08 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:EHRSystem bb:tracesToInferred req:FR-UC2-09,
+        req:NFR-UC2-01 ;
+    bb:tracesToSpec spec:UC-UC2-01,
+        spec:UC-UC2-03 .
+
+uc2:EUAIAct bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:EUAIActConstraint bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToInferred req:NFR-UC2-03 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:EditAction bb:tracesToDirect req:FR-UC2-08,
+        req:NFR-UC2-03 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:EfficiencyGoal bb:tracesToInferred req:NFR-UC2-01 .
+
+uc2:Encounter bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:ErrorPrompt bb:tracesToDirect req:FR-UC2-04 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:FinalMedicalReport bb:tracesToDirect req:FR-UC2-08 ;
+    bb:tracesToInferred req:FR-UC2-09 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:FollowUpRecommendationSection bb:tracesToInferred req:FR-UC2-05 .
+
+uc2:GDPR bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:GDPRConstraint bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToInferred req:FR-UC2-07 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:HealthcareOrganization bb:tracesToSpec spec:UC-UC2-03 .
+
+uc2:InconsistencyDetected bb:tracesToInferred req:FR-UC2-04 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:KVKK bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:KVKKConstraint bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToInferred req:FR-UC2-07 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:LLMModel bb:tracesToDirect req:FR-UC2-06,
+        req:FR-UC2-10 .
+
+uc2:MedicalHistory bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:MedicalHistorySection bb:tracesToInferred req:FR-UC2-05 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:MedicalRecord bb:tracesToInferred req:NFR-UC2-01 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:ModelOutput bb:tracesToDirect req:NFR-UC2-03 .
+
+uc2:Patient bb:tracesToDirect req:FR-UC2-06,
+        req:FR-UC2-09 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:PatientInformationSection bb:tracesToInferred req:FR-UC2-05 .
+
+uc2:PhysicalExaminationSection bb:tracesToInferred req:FR-UC2-05 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:ReportGenerationPipeline bb:tracesToDirect req:FR-UC2-05 .
+
+uc2:ReportGuideline bb:tracesToDirect req:FR-UC2-06 .
+
+uc2:ReportTemplate bb:tracesToDirect req:FR-UC2-05 .
+
+uc2:SecureStorage bb:tracesToDirect req:FR-UC2-09 ;
+    bb:tracesToSpec spec:UC-UC2-03 .
+
+uc2:SecurityConstraint bb:tracesToDirect req:NFR-UC2-02 ;
+    bb:tracesToInferred req:FR-UC2-10 .
+
+uc2:StandardVocabulary bb:tracesToInferred req:FR-UC2-03,
+        req:FR-UC2-04 ;
+    bb:tracesToSpec spec:UC-UC2-03 .
+
+uc2:StorageAndDistributionPipeline bb:tracesToDirect req:FR-UC2-09 .
+
+uc2:Symptom bb:tracesToDirect req:FR-UC2-03 .
+
+uc2:TemplateSpecification bb:tracesToDirect req:FR-UC2-05 .
+
+uc2:TreatmentPlan bb:tracesToDirect req:FR-UC2-01 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:TreatmentPlanSection bb:tracesToInferred req:FR-UC2-05 ;
+    bb:tracesToSpec spec:UC-UC2-01 .
+
+uc2:UC2 bb:realizes req:FR-UC2-01,
+        req:FR-UC2-02,
+        req:FR-UC2-03,
+        req:FR-UC2-04,
+        req:FR-UC2-05,
+        req:FR-UC2-06,
+        req:FR-UC2-07,
+        req:FR-UC2-08,
+        req:FR-UC2-09,
+        req:FR-UC2-10,
+        req:NFR-UC2-01,
+        req:NFR-UC2-02,
+        req:NFR-UC2-03,
+        req:NFR-UC2-04 .
+
+uc3:AcceptedFPGADesign bb:tracesToDirect req:FR-UC3-03 ;
+    bb:tracesToInferred req:FR-UC3-09 .
+
+uc3:AreaBudget bb:tracesToInferred req:FR-UC3-09 .
+
+uc3:BuildScriptTemplate bb:tracesToInferred req:FR-UC3-02 .
+
+uc3:BuildSynthesisScript bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-04 .
+
+uc3:CodePatch bb:tracesToInferred req:FR-UC3-08 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:CodeQualityConstraint bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:CompilationResult bb:tracesToInferred req:FR-UC3-07 ;
+    bb:tracesToSpec spec:UC-UC3-01,
+        spec:UC-UC3-02 .
+
+uc3:CompiledHLSProject bb:tracesToDirect req:FR-UC3-03 ;
+    bb:tracesToInferred req:NFR-UC3-10 ;
+    bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:CorrectnessGoal bb:tracesToInferred req:FR-UC3-12 .
+
+uc3:CosimulationPhase bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-09 .
+
+uc3:CustomisationGoal bb:tracesToInferred req:FR-UC3-08,
+        req:FR-UC3-09 .
+
+uc3:EfficiencyGoal bb:tracesToInferred req:FR-UC3-08 .
+
+uc3:FPGADeveloper bb:tracesToDirect req:NFR-UC3-10 ;
+    bb:tracesToSpec spec:UC-UC3-01,
+        spec:UC-UC3-02 .
+
+uc3:GeneratedHLSSourceCode bb:tracesToDirect req:FR-UC3-01,
+        req:FR-UC3-05 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:GuidelinesPreferences bb:tracesToInferred req:FR-UC3-08 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:HLSManual bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:HLSProjectCodebase bb:tracesToInferred req:FR-UC3-03,
+        req:FR-UC3-11 ;
+    bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:HLSToolchain bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-04,
+        req:FR-UC3-07,
+        req:FR-UC3-11 .
+
+uc3:HumanInTheLoopConstraint bb:tracesToDirect req:FR-UC3-08 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:HumanRevision bb:tracesToInferred req:FR-UC3-08 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:IterationLoop bb:tracesToDirect req:FR-UC3-01 ;
+    bb:tracesToInferred req:FR-UC3-09 ;
+    bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:IterativeRefinement bb:tracesToDirect req:FR-UC3-01 .
+
+uc3:LLMPlatform bb:tracesToDirect req:FR-UC3-01,
+        req:FR-UC3-07 .
+
+uc3:LatencyTarget bb:tracesToDirect req:FR-UC3-09 .
+
+uc3:PowerConstraint bb:tracesToDirect req:FR-UC3-09 .
+
+uc3:ProgramSpecification bb:tracesToInferred req:FR-UC3-11 .
+
+uc3:QoRCriteria bb:tracesToDirect req:FR-UC3-01,
+        req:FR-UC3-09 ;
+    bb:tracesToSpec spec:UC-UC3-02 .
+
+uc3:QualityOfResultsGoal bb:tracesToInferred req:FR-UC3-01,
+        req:FR-UC3-09 .
+
+uc3:ResourceUsageReport bb:tracesToInferred req:FR-UC3-03,
+        req:FR-UC3-07 .
+
+uc3:SimulationPhase bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-09,
+        req:FR-UC3-12 .
+
+uc3:SynthesisDiagnostics bb:tracesToInferred req:FR-UC3-07 .
+
+uc3:SynthesisPhase bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-09 .
+
+uc3:ThroughputTarget bb:tracesToDirect req:FR-UC3-09 .
+
+uc3:TimingConstraint bb:tracesToDirect req:FR-UC3-09 ;
+    bb:tracesToInferred req:FR-UC3-02 .
+
+uc3:TimingReport bb:tracesToInferred req:FR-UC3-03,
+        req:FR-UC3-07 .
+
+uc3:ToolchainSpecification bb:tracesToDirect req:FR-UC3-02,
+        req:FR-UC3-11 .
+
+uc3:UC3 bb:realizes req:FR-UC3-01,
+        req:FR-UC3-02,
+        req:FR-UC3-03,
+        req:FR-UC3-04,
+        req:FR-UC3-05,
+        req:FR-UC3-07,
+        req:FR-UC3-08,
+        req:FR-UC3-09,
+        req:FR-UC3-11,
+        req:FR-UC3-12,
+        req:NFR-UC3-10 .
+
+uc3:VectorIndex bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:VectorKnowledgeBase bb:tracesToSpec spec:UC-UC3-01 .
+
+uc3:VerifiedSourceCode bb:tracesToDirect req:FR-UC3-12 .
+
+uc4:AdaptationTrigger bb:tracesToInferred req:FR-UC4-04,
+        req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:AggregatedModel bb:tracesToInferred req:FR-UC4-03 .
+
+uc4:AnomalyDetectionModel bb:tracesToDirect req:FR-UC4-04 .
+
+uc4:AnomalyDetectionTask bb:tracesToDirect req:FR-UC4-04,
+        req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-01,
+        spec:UC-UC4-03 .
+
+uc4:BMS bb:tracesToDirect req:NFR-UC4-03 .
+
+uc4:BatteryState bb:tracesToInferred req:FR-UC4-01 .
+
+uc4:BatterySystem bb:tracesToInferred req:FR-UC4-01 .
+
+uc4:CNNModel bb:tracesToDirect req:FR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:ComputeConstraint bb:tracesToInferred req:NFR-UC4-02 .
+
+uc4:CurrentSensor bb:tracesToDirect req:FR-UC4-01 .
+
+uc4:DataPrivacySpecialist bb:tracesToSpec spec:UC-UC4-01,
+        spec:UC-UC4-02,
+        spec:UC-UC4-03 .
+
+uc4:DataSample bb:tracesToDirect req:NFR-UC4-01 .
+
+uc4:DataStream bb:tracesToInferred req:FR-UC4-01 ;
+    bb:tracesToSpec spec:UC-UC4-01 .
+
+uc4:DebuggingProcess bb:tracesToDirect req:FR-UC4-04 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:DeploymentConfiguration bb:tracesToInferred req:FR-UC4-05,
+        req:NFR-UC4-03 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:DifferentialPrivacyConstraint bb:tracesToInferred req:NFR-UC4-01 .
+
+uc4:DifferentialPrivacyMechanism bb:tracesToInferred req:FR-UC4-03,
+        req:NFR-UC4-01 .
+
+uc4:DynamicSlicingEngine bb:tracesToDirect req:FR-UC4-04 .
+
+uc4:EVSoftwareEngineer bb:tracesToSpec spec:UC-UC4-01,
+        spec:UC-UC4-02,
+        spec:UC-UC4-03 .
+
+uc4:EVSystem bb:tracesToInferred req:FR-UC4-05 .
+
+uc4:EdgeGateway bb:tracesToInferred req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:EnergyConstraint bb:tracesToDirect req:NFR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02,
+        spec:UC-UC4-03 .
+
+uc4:FederatedCoordinator bb:tracesToInferred req:FR-UC4-03 .
+
+uc4:FederatedNode bb:tracesToInferred req:FR-UC4-03 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:FederatedRound bb:tracesToInferred req:FR-UC4-03 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:FederatedTrainingPipeline bb:tracesToDirect req:FR-UC4-03,
+        req:FR-UC4-04 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:GNNModel bb:tracesToDirect req:FR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:InferencePipeline bb:tracesToDirect req:FR-UC4-05,
+        req:NFR-UC4-02 .
+
+uc4:KnowledgeExtractionPipeline bb:tracesToInferred req:FR-UC4-01,
+        req:FR-UC4-02 .
+
+uc4:KnowledgeExtractionTask bb:tracesToInferred req:FR-UC4-02 .
+
+uc4:KnowledgeGraph bb:tracesToDirect req:FR-UC4-02 .
+
+uc4:LLMModel bb:tracesToDirect req:FR-UC4-02 .
+
+uc4:LSTMModel bb:tracesToInferred req:FR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-01,
+        spec:UC-UC4-02 .
+
+uc4:MemoryConstraint bb:tracesToInferred req:NFR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:ModelUpdate bb:tracesToDirect req:FR-UC4-03,
+        req:NFR-UC4-01 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:MonitoringProcess bb:tracesToDirect req:FR-UC4-03,
+        req:NFR-UC4-01 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:NoRawDataSharingConstraint bb:tracesToDirect req:FR-UC4-03,
+        req:NFR-UC4-01 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:OnBoardController bb:tracesToInferred req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:OnBoardDataSource bb:tracesToInferred req:FR-UC4-01 .
+
+uc4:OnDeviceRuntime bb:tracesToInferred req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:PerformanceMetric bb:tracesToInferred req:NFR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:PrunedModelArtifact bb:tracesToDirect req:NFR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:QuantizedModelArtifact bb:tracesToDirect req:NFR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02,
+        spec:UC-UC4-03 .
+
+uc4:RULPredictionModel bb:tracesToDirect req:FR-UC4-01,
+        req:FR-UC4-05 .
+
+uc4:RULPredictionTask bb:tracesToDirect req:FR-UC4-01,
+        req:FR-UC4-05 ;
+    bb:tracesToSpec spec:UC-UC4-03 .
+
+uc4:RemainingUsefulLife bb:tracesToDirect req:FR-UC4-01,
+        req:NFR-UC4-01 .
+
+uc4:ReverseExecutionEngine bb:tracesToDirect req:FR-UC4-04 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:SecureAggregationMechanism bb:tracesToInferred req:FR-UC4-03 .
+
+uc4:SelfAdaptiveController bb:tracesToDirect req:FR-UC4-05 .
+
+uc4:SequencePredictionTask bb:tracesToDirect req:FR-UC4-02 ;
+    bb:tracesToSpec spec:UC-UC4-02 .
+
+uc4:TemperatureSensor bb:tracesToDirect req:FR-UC4-01 .
+
+uc4:TinyMLDeveloper bb:tracesToSpec spec:UC-UC4-01,
+        spec:UC-UC4-02,
+        spec:UC-UC4-03 .
+
+uc4:TrainingPipeline bb:tracesToInferred req:FR-UC4-03 .
+
+uc4:UC4 bb:realizes req:FR-UC4-01,
+        req:FR-UC4-02,
+        req:FR-UC4-03,
+        req:FR-UC4-04,
+        req:FR-UC4-05,
+        req:NFR-UC4-01,
+        req:NFR-UC4-02,
+        req:NFR-UC4-03 .
+
+uc4:UnstructuredDataSource bb:tracesToInferred req:FR-UC4-01 .
+
+uc4:UnstructuredDocument bb:tracesToInferred req:FR-UC4-01 ;
+    bb:tracesToSpec spec:UC-UC4-01 .
+
+uc4:VoltageSensor bb:tracesToDirect req:FR-UC4-01 .
+
+uc5:AIDeveloper bb:tracesToInferred req:FR-UC5-12 .
+
+uc5:AISysDevPlatform bb:tracesToInferred req:FR-UC5-11 .
+
+uc5:BugLocalization bb:tracesToInferred req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:CalculationModule bb:tracesToInferred req:FR-UC5-11 ;
+    bb:tracesToSpec spec:UC-UC5-03 .
+
+uc5:CodeChange bb:tracesToInferred req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:Codebase bb:tracesToDirect req:FR-UC5-01 ;
+    bb:tracesToInferred req:FR-UC5-11 ;
+    bb:tracesToSpec spec:UC-UC5-03 .
+
+uc5:ContextualRequirement bb:tracesToDirect req:FR-UC5-03 ;
+    bb:tracesToInferred req:FR-UC5-02 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:DataLakehouse bb:tracesToInferred req:FR-UC5-10 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:DataRequestPlan bb:tracesToInferred req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:DatasetRequirement bb:tracesToDirect req:FR-UC5-07 .
+
+uc5:DatasetValidation bb:tracesToInferred req:FR-UC5-10 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:DebugFixLoop bb:tracesToInferred req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:Deployment bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:EfficiencyGoal bb:tracesToInferred req:FR-UC5-01 ;
+    bb:tracesToSpec spec:UC-UC5-03 .
+
+uc5:ElevationModel bb:tracesToDirect req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:EnergyAnalyst bb:tracesToInferred req:FR-UC5-02 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:EnergyDemandForecast bb:tracesToDirect req:FR-UC5-04 .
+
+uc5:EnergyDemandSupplyData bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:EnergySupplyForecast bb:tracesToDirect req:FR-UC5-04 .
+
+uc5:FilteringCriterion bb:tracesToInferred req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:FixProposal bb:tracesToInferred req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:GeospatialLayer bb:tracesToDirect req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:GitHubActionWorkflow bb:tracesToDirect req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-04,
+        spec:UC-UC5-05 .
+
+uc5:InfrastructureLayer bb:tracesToDirect req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:LLMPlatform bb:tracesToDirect req:FR-UC5-04,
+        req:FR-UC5-11,
+        req:FR-UC5-13 ;
+    bb:tracesToSpec spec:UC-UC5-02,
+        spec:UC-UC5-03 .
+
+uc5:MeteorologicalData bb:tracesToDirect req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:MobilityPlanner bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:ModuleArchitecture bb:tracesToInferred req:FR-UC5-11 ;
+    bb:tracesToSpec spec:UC-UC5-03 .
+
+uc5:PerformanceConstraint bb:tracesToInferred req:FR-UC5-01 .
+
+uc5:PipelineExecution bb:tracesToDirect req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:PlaywrightTest bb:tracesToDirect req:FR-UC5-13,
+        req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-04,
+        spec:UC-UC5-05 .
+
+uc5:PopulationDensityLayer bb:tracesToDirect req:FR-UC5-07 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+uc5:PredictiveModel bb:tracesToDirect req:FR-UC5-04 .
+
+uc5:ReliabilityRequirement bb:tracesToInferred req:FR-UC5-10 .
+
+uc5:RenewableEnergyAnalysis bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:TaskList bb:tracesToInferred req:FR-UC5-04 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:TestReport bb:tracesToDirect req:FR-UC5-15 ;
+    bb:tracesToSpec spec:UC-UC5-05 .
+
+uc5:TestSuite bb:tracesToInferred req:FR-UC5-13,
+        req:FR-UC5-14 .
+
+uc5:TestToRequirementMapping bb:tracesToInferred req:FR-UC5-13 ;
+    bb:tracesToSpec spec:UC-UC5-04 .
+
+uc5:TestableAcceptanceCriterion bb:tracesToDirect req:FR-UC5-06 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:UC5 bb:realizes req:FR-UC5-01,
+        req:FR-UC5-02,
+        req:FR-UC5-03,
+        req:FR-UC5-04,
+        req:FR-UC5-05,
+        req:FR-UC5-06,
+        req:FR-UC5-07,
+        req:FR-UC5-08,
+        req:FR-UC5-09,
+        req:FR-UC5-10,
+        req:FR-UC5-11,
+        req:FR-UC5-12,
+        req:FR-UC5-13,
+        req:FR-UC5-14,
+        req:FR-UC5-15,
+        req:NFR-UC5-01 .
+
+uc5:UnitTest bb:tracesToDirect req:FR-UC5-13,
+        req:FR-UC5-14 ;
+    bb:tracesToSpec spec:UC-UC5-04 .
+
+uc5:UserPrompt bb:tracesToInferred req:FR-UC5-02,
+        req:NFR-UC5-01 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:UserStory bb:tracesToDirect req:FR-UC5-04,
+        req:FR-UC5-05,
+        req:FR-UC5-06,
+        req:FR-UC5-08,
+        req:FR-UC5-09,
+        req:FR-UC5-11 ;
+    bb:tracesToSpec spec:UC-UC5-01 .
+
+uc5:ValidatedDataset bb:tracesToInferred req:FR-UC5-10 ;
+    bb:tracesToSpec spec:UC-UC5-02 .
+
+kio:KIO10 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO10" .
+
+kio:KIO12 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO12" .
+
+kio:KIO5 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO5" .
+
+kio:KIO9 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO9" .
+
+uc4:DeploymentRequirement bb:tracesToDirect req:FR-UC4-05,
+        req:NFR-UC4-03 .
+
+req:FR-UC1-02 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-02" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Comparative Analysis of Technology Trade-offs (Performance vs. Memory)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/2> .
+
+req:FR-UC1-06 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-06" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-04 ;
+    bb:name "Anonymization of Sensitive and Proprietary Context Data" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/6> .
+
+req:FR-UC1-07 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-07" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Secure Storage (Encryption) and Retention Policy for Context Data" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/7> .
+
+req:FR-UC1-17 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-17" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-04 ;
+    bb:name "Development Environment Setup and Verification" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/17> .
+
+req:FR-UC1-21 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-21" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-03,
+        spec:UC-UC1-04 ;
+    bb:name "Optional LLM Self-Review of Generated Code" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/21> .
+
+req:FR-UC2-02 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-02" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Role-Specific User Interface Provisioning" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/24> .
+
+req:NFR-UC1-02 a bb:NonFunctionalRequirement,
+        bb:PerformanceRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC1-02" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO11,
+        kio:KIO7 ;
+    bb:name "User Responsiveness & Performance" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/41> .
+
+req:NFR-UC2-04 a bb:NonFunctionalRequirement,
+        bb:PerformanceRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC2-04" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "System Performance and Reliability: Responsive, Available, and Reliable AI-assisted Report Generation" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/35> .
+
+kio:KIO8 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO8" .
+
+req:FR-UC1-13 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-13" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-04 ;
+    bb:name "Optional Generation of Code/Pseudocode Starting Points" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/13> .
+
+req:FR-UC1-16 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-16" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-04 ;
+    bb:name "Feedback Integration for Improved Issue Generation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/16> .
+
+req:FR-UC1-22 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-22" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Enforcing Code Quality using Static Analysis (Linters, SAST)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/22> .
+
+req:FR-UC1-33 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-33" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Management of Configurable Compliance Rule Sets (GDPR, ISO)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/33> .
+
+req:FR-UC3-05 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-05" ;
+    bb:implementedBy kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "High-Level Synthesis (HLS) Programming Support" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/6> .
+
+req:FR-UC5-03 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-03" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Interface for High-level contextual development constraints provided by the Product Manager" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/1> .
+
+req:FR-UC5-05 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-05" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Automated Generation of Documentation on Functional Requirements" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/3> .
+
+req:FR-UC5-08 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-08" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Interface for User Story Review, Editing, and Approval" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/9> .
+
+req:FR-UC5-09 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-09" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Feedback Integration for Improved User Story Generation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/10> .
+
+req:FR-UC5-12 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-12" ;
+    bb:implementedBy kio:KIO4,
+        kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC5-03 ;
+    bb:name "Integrated Interface for Code Validation and Peer Review" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/15> .
+
+req:FR-UC5-15 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-15" ;
+    bb:implementedBy kio:KIO11,
+        kio:KIO2 ;
+    bb:isDerivedBy spec:UC-UC5-05 ;
+    bb:name "Report Generation for Compliance Verification and Testing Results" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/18> .
+
+req:NFR-UC5-01 a bb:NonFunctionalRequirement,
+        bb:UsabilityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC5-01" ;
+    bb:isDerivedBy spec:UC-UC5-01,
+        spec:UC-UC5-02,
+        spec:UC-UC5-03,
+        spec:UC-UC5-04,
+        spec:UC-UC5-05 ;
+    bb:name "User Interface for Input and Output Interaction" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/19> .
+
+kio:KIO2 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO2" .
+
+kio:KIO6 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO6" .
+
+req:FR-UC1-01 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-01" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Suggestion of Energy-Efficient Frameworks and Languages for New Projects" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/1> .
+
+req:FR-UC1-05 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-05" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-04 ;
+    bb:name "Validation of Ingested Project Context (Tickets, Code)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/5> .
+
+req:FR-UC1-15 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-15" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-04 ;
+    bb:name "Centralized Management of Customized Issue Templates" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/15> .
+
+req:FR-UC1-24 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-24" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "LLM-based Generation of Parallel Code Documentation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/24> .
+
+req:FR-UC1-25 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-25" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Automated Verification of Documentation Consistency (against Code)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/25> .
+
+req:FR-UC1-32 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-32" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Profiling of Code for Runtime, Memory, and Energy Consumption" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/32> .
+
+req:FR-UC1-34 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-34" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Version Control for Compliance and Test Reports" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/34> .
+
+req:FR-UC3-04 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-04" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Interaction with toolchain/script" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/5> .
+
+req:FR-UC5-06 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-06" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Automated Generation of Acceptance Criteria for Generated User Stories" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/4> .
+
+req:NFR-UC1-01 a bb:NonFunctionalRequirement,
+        bb:UsabilityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC1-01" ;
+    bb:implementedBy kio:KIO1 ;
+    bb:name "GUI Usability & Accessibility" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/40> .
+
+req:NFR-UC1-03 a bb:ComplianceRequirement,
+        bb:NonFunctionalRequirement,
+        bb:SecurityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC1-03" ;
+    bb:name "Secure & Standards-Compliant Code Generation" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/42> .
+
+req:NFR-UC3-10 a bb:NonFunctionalRequirement,
+        bb:QualityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC3-10" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Traceable and Reproducible Final Reporting" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/11>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/22> .
+
+kio:KIO4 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO4" .
+
+req:FR-UC1-04 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-04" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-04 ;
+    bb:name "Organization and Storage of Ingested Project Context" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/4> .
+
+req:FR-UC1-09 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-09" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-04 ;
+    bb:name "Optional Design Stage Trigger for a Given Requirement" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/9> .
+
+req:FR-UC1-11 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-11" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "LLM-based Issue Generation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/11> .
+
+req:FR-UC1-14 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-14" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Issue Review, Editing and Approval" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/14> .
+
+req:FR-UC1-18 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-18" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "LLM-based Code Generation from Approved Issues" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/18> .
+
+req:FR-UC1-19 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-19" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Applying Energy-Efficiency Guidelines during Code Generation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/19> .
+
+req:FR-UC1-20 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-20" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Review and Validation of Code against Requirements and Standards" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/20> .
+
+req:FR-UC1-26 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-26" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Centralized Guideline Management to Ensure LLM Consistency" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/26> .
+
+req:FR-UC1-27 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-27" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-03,
+        spec:UC-UC1-04 ;
+    bb:name "Automated Code Compliance Verification (Linters, SAST, License)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/27> .
+
+req:FR-UC1-29 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-29" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Blocking Code Merge to Main Branch on Compliance/Test Failure" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/29> .
+
+req:FR-UC2-01 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-01" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Role-Based Access Control (RBAC) System to Enforce Permissions for \"Admin\" and \"Clinician\" Roles" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/23> .
+
+req:FR-UC2-03 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-03" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Natural Language Processing for Medical Data Extraction" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/25> .
+
+req:FR-UC2-10 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-10" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Prompt Security and LLM Guardrails" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/39> .
+
+req:FR-UC3-12 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-12" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Functional Verification of Generated HLS Designs" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/24> .
+
+req:FR-UC5-01 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-01" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO4,
+        kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC5-03 ;
+    bb:name "Optimal GIS and framework selection for new developments" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/14> .
+
+req:FR-UC5-02 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-02" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "Natural Language Inputs from Product Manager for Requirement Specification" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/13> .
+
+req:NFR-UC2-01 a bb:NonFunctionalRequirement,
+        bb:UsabilityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC2-01" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "System Usability and Interoperability: Ease of Use for User Roles and Compatability with Relevant Medical Systems" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/32> .
+
+req:NFR-UC4-03 a bb:NonFunctionalRequirement,
+        uc4:DeploymentRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC4-03" ;
+    bb:implementedBy kio:KIO8 ;
+    bb:name "Enable Cross-BMS Deployment with KIO8" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/12> .
+
+kio:KIO11 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO11" .
+
+req:FR-UC1-03 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-03" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Ingestion of Historical Project Artifacts (Code, Tickets, Tests)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/3> .
+
+req:FR-UC1-30 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-30" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Automated Code Merging (to Main) and Deployment (to Production)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/30> .
+
+req:FR-UC1-35 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-35" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Post-Release Monitoring for Performance Regressions (Runtime, Memory, Energy)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/35> .
+
+req:FR-UC3-11 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-11" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Structured and Versioned HLS Job Specification" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/23> .
+
+req:FR-UC5-10 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-10" ;
+    bb:implementedBy kio:KIO4,
+        kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC5-03 ;
+    bb:name "Setup and Verification of the Development Environment" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/11> .
+
+spec:UC-UC2-03 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC2-03" ;
+    bb:name "Integrate and Harmonize Multiple Open-Source Healthcare Datasets into Unified Master Dataset" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/38> ;
+    rdfs:comment "Related Requirement(s) field: FR-KIO5-03, NFR-KIO5-09 KIO requirements cited but not modelled here: FR-KIO5-03, NFR-KIO5-09."@en .
+
+req:FR-UC1-08 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-08" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Natural Language Task Ingestion from PM" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/8> .
+
+req:FR-UC1-10 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-10" ;
+    bb:isDerivedBy spec:UC-UC1-01,
+        spec:UC-UC1-04 ;
+    bb:name "Provision of Task Metadata (Importance, Tags) by PM" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/10> .
+
+req:FR-UC1-23 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-23" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "LLM-based Generation and Update of Automated Tests" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/23> .
+
+req:FR-UC1-31 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-31" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Post-Merge Rollback Mechanism for Performance Regression" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/31> .
+
+req:FR-UC2-04 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-04" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Input Data Validation and Ambiguity Resolution" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/26> .
+
+req:FR-UC2-08 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-08" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Human-in-the-Loop Report Approval Pipeline" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/30> .
+
+req:FR-UC3-03 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-03" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Comprehensive Final HLS Project Report" ;
+    bb:priority "Medium" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/21>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/3> .
+
+req:FR-UC5-13 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-13" ;
+    bb:implementedBy kio:KIO11 ;
+    bb:isDerivedBy spec:UC-UC5-04 ;
+    bb:name "Automated Test Generation for Code Verification and Functional Validation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/16> .
+
+req:NFR-UC2-03 a bb:ComplianceRequirement,
+        bb:NonFunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC2-03" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "AI Governance and Auditability for Report Generation Processes" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/34> .
+
+spec:UC-UC5-04 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC5-04" ;
+    bb:name "Generate Unit tests and Functional tests" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/24> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC5-13, NFR-UC5-01"@en ;
+    rdfs:seeAlso uc5:UC_UC5_04 .
+
+req:FR-UC1-12 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-12" ;
+    bb:isDerivedBy spec:UC-UC1-02,
+        spec:UC-UC1-03,
+        spec:UC-UC1-04 ;
+    bb:name "Suggestion of Automated Tests (Unit, Integration, E2E)" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/12> .
+
+req:FR-UC1-28 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC1-28" ;
+    bb:isDerivedBy spec:UC-UC1-04 ;
+    bb:name "Execution of Automated and Existing Tests to Verify Code Correctness" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/28> .
+
+req:FR-UC2-09 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-09" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Secure Storage and Transmission of Medical Reports and Data" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/31> .
+
+req:FR-UC3-01 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-01" ;
+    bb:implementedBy kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC3-01,
+        spec:UC-UC3-02 ;
+    bb:name "Iterative HLS Design Generation and Refinement" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/1>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/17> .
+
+req:FR-UC3-07 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-07" ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Structured HLS Toolchain Result Processing" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/16>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/7> .
+
+req:FR-UC3-08 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-08" ;
+    bb:isDerivedBy spec:UC-UC3-01,
+        spec:UC-UC3-02 ;
+    bb:name "Human-in-the-Loop Control and Guidance" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/19>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/8> .
+
+req:FR-UC5-04 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-04" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC5-01 ;
+    bb:name "LLM-based User Story Generation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/2> .
+
+req:FR-UC5-11 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-11" ;
+    bb:implementedBy kio:KIO4,
+        kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC5-03 ;
+    bb:name "LLM-based Code Generation Aligned with User Story Specifications" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/12> .
+
+spec:UC-UC4-01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC4-01" ;
+    bb:name "Perform Exploratory Data Analysis with Early Energy Constraints and HITL Oversight" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/2> ;
+    rdfs:comment "Related Requirement(s) field: FR-KIO1-04, FR-KIO10-02, FR-KIO10-03 etc., (to be decided based on the final requirements finalisation) KIO requirements cited but not modelled here: FR-KIO1-04, FR-KIO10-02, FR-KIO10-03."@en .
+
+req:FR-UC2-06 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-06" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "AI-Assisted Report Generation via Large Language Model" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/28> .
+
+req:FR-UC4-04 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC4-04" ;
+    bb:implementedBy kio:KIO11,
+        kio:KIO2 ;
+    bb:name "Embed Anomaly Detection and Self-Repair Using KIO2 and KIO11" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/8> .
+
+req:NFR-UC4-01 a bb:NonFunctionalRequirement,
+        bb:PrivacyRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC4-01" ;
+    bb:name "Enforce Zero Raw Data Transmission with Federated Learning" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/10> .
+
+req:NFR-UC4-02 a bb:NonFunctionalRequirement,
+        bb:PerformanceRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC4-02" ;
+    bb:implementedBy kio:KIO10,
+        kio:KIO7 ;
+    bb:name "Achieve Ultra-Low-Power Inference with KIO10" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/11> .
+
+kio:KIO3 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO3" .
+
+req:FR-UC3-02 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-02" ;
+    bb:implementedBy kio:KIO7 ;
+    bb:isDerivedBy spec:UC-UC3-01 ;
+    bb:name "Controlled HLS Toolchain Execution" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/15>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/2> .
+
+req:FR-UC4-02 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC4-02" ;
+    bb:implementedBy kio:KIO6,
+        kio:KIO7 ;
+    bb:name "Construct Multi-Modal AI Model Using KIO7 and KIO6" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/6> .
+
+req:FR-UC5-07 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-07" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO5,
+        kio:KIO6 ;
+    bb:isDerivedBy spec:UC-UC5-02 ;
+    bb:name "Automated Identification of Necessary GIS Datasets for User Story Implementation" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/7> .
+
+req:FR-UC2-07 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-07" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Automated Compliance Auditing System Adhering to Privacy Laws and Healthcare Regulations" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/29> .
+
+req:FR-UC5-14 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC5-14" ;
+    bb:implementedBy kio:KIO11,
+        kio:KIO2 ;
+    bb:isDerivedBy spec:UC-UC5-05 ;
+    bb:name "Test Execution and Verification" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/17> .
+
+req:NFR-UC2-02 a bb:ComplianceRequirement,
+        bb:NonFunctionalRequirement,
+        bb:SecurityRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-UC2-02" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Information Security: Data Confidentiality, Integrity, and Compliance for Personal and Medical Information" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/33> .
+
+spec:UC-UC5-03 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC5-03" ;
+    bb:name "Generate Calculation Module codebase" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/22> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC5-01, FR-UC5-10, FR-UC5-11, FR-UC5-12, NFR-UC5-01"@en ;
+    rdfs:seeAlso uc5:UC_UC5_03 .
+
+kio:KIO7 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO7" .
+
+spec:UC-UC3-02 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC3-02" ;
+    bb:name "Human-in-the-Loop Process to Assess and Guide HLS Development" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/12>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/20> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC3-08 FR-UC3-01 FR-UC3-09"@en ;
+    rdfs:seeAlso uc3:UC_UC3_02 .
+
+spec:UC-UC5-05 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC5-05" ;
+    bb:name "Execute pipeline and run functional tests" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/25> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC5-14, FR-UC5-15, NFR-UC5-01"@en ;
+    rdfs:seeAlso uc5:UC_UC5_05 .
+
+kio:KIO1 a bb:KIO,
+        owl:NamedIndividual ;
+    bb:id "KIO1" .
+
+req:FR-UC4-03 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC4-03" ;
+    bb:implementedBy kio:KIO12,
+        kio:KIO7 ;
+    bb:name "Enable Federated Learning with KIO12 Privacy Safeguards" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/7> .
+
+spec:UC-UC1-03 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC1-03" ;
+    bb:name "Automated Bug Localisation, Fix Suggestion, and Verification" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/38> ;
+    rdfs:comment "Related Requirement(s) field: - FR-UC1-12 - FR-UC1-21 - FR-UC1-27"@en .
+
+req:FR-UC2-05 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC2-05" ;
+    bb:isDerivedBy spec:UC-UC2-01 ;
+    bb:name "Dynamic Report Architecture Planning and Template Selection" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/27> .
+
+req:FR-UC4-05 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC4-05" ;
+    bb:implementedBy kio:KIO8,
+        kio:KIO9 ;
+    bb:name "Deploy Self-Adaptive RUL System Using KIO8 and KIO9" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/9> .
+
+spec:UC-UC4-02 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC4-02" ;
+    bb:name "Generate Energy-Constrained Federated TinyML Codebase with HITL Refinement" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/3> ;
+    rdfs:comment "Related Requirement(s) field: All KIO12 requirements,  (to be decided based on the final requirements finalisation)"@en .
+
+req:FR-UC3-09 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC3-09" ;
+    bb:implementedBy kio:KIO3 ;
+    bb:isDerivedBy spec:UC-UC3-01,
+        spec:UC-UC3-02 ;
+    bb:name "Objective Acceptance, Optimization and Termination Criteria" ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/18>,
+        <https://github.com/ai4sweng/AI4SWENG-UC3/issues/9> .
+
+req:FR-UC4-01 a bb:FunctionalRequirement,
+        owl:NamedIndividual ;
+    bb:id "FR-UC4-01" ;
+    bb:implementedBy kio:KIO1,
+        kio:KIO3,
+        kio:KIO6 ;
+    bb:name "Initialise Battery RUL Project from Multi-Source Data with KIO3 and KIO6." ;
+    bb:priority "High" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/5> .
+
+spec:UC-UC5-02 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC5-02" ;
+    bb:name "Generate and validate geospatial datasets" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/23> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC5-07, NFR-UC5-01"@en ;
+    rdfs:seeAlso uc5:UC_UC5_02 .
+
+spec:UC-UC5-01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC5-01" ;
+    bb:name "Generate User Story from Contextual Requirements" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC5/issues/21> ;
+    rdfs:comment "Related Requirement(s) field: FR-UC5-02, FR-UC5-03, FR-UC5-04, FR-UC5-05, FR-UC5-06, FR-UC5-08, FR-UC5-09, NFR-UC5-01"@en ;
+    rdfs:seeAlso uc5:UC_UC5_01 .
+
+spec:UC-UC1-01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC1-01" ;
+    bb:name "Natural-Language Customer Request to Draft Issue and Requirements" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/36> ;
+    rdfs:comment "Related Requirement(s) field: - FR-UC1-04 - FR-UC1-05 - FR-UC1-06 - FR-UC1-09 - FR-UC1-10 - FR-UC1-27"@en ;
+    rdfs:seeAlso uc1:UC_UC1_01 .
+
+spec:UC-UC1-02 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC1-02" ;
+    bb:name "Automated Code and Test Generation from Approved Issue" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/37> ;
+    rdfs:comment "Related Requirement(s) field: - FR-UC1-12 - FR-UC1-13 - FR-UC1-15 - FR-UC1-16 - FR-UC1-17 - FR-UC1-21"@en ;
+    rdfs:seeAlso uc1:UC_UC1_02 .
+
+spec:UC-UC4-03 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC4-03" ;
+    bb:name "Deploy and Runtime-Optimise Federated TinyML Firmware with HITL Monitoring" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC4/issues/4> ;
+    rdfs:comment "Related Requirement(s) field: All KIO10 requirements, (to be decided based on the final requirements finalisation)"@en .
+
+spec:UC-UC3-01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC3-01" ;
+    bb:name "Generate HLS project" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC3/issues/10> ;
+    rdfs:comment "Related Requirement(s) field: UC3 requirements (blanket reference: all UC3)"@en ;
+    rdfs:seeAlso uc3:UC_UC3_01 .
+
+spec:UC-UC2-01 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC2-01" ;
+    bb:name "Medical Report Generation from Patient Notes and Medical Record Data" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC2/issues/36> ;
+    rdfs:comment "Related Requirement(s) field: All UC2 requirements (blanket reference: all UC2)"@en .
+
+spec:UC-UC1-04 a bb:ProcessSpecification,
+        owl:NamedIndividual ;
+    bb:id "UC-UC1-04" ;
+    bb:name "Full End-to-End Feature Delivery with Compliance and Energy Check" ;
+    bb:sourceIssue <https://github.com/ai4sweng/AI4SWENG-UC1/issues/39> ;
+    rdfs:comment "Related Requirement(s) field: All FR-UC1 requirements (blanket reference: all FR-UC1)"@en .
+

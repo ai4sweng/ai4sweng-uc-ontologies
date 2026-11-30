@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://ai4sweng.eu/ontology/backbone/1.1.0" uri="../backbone/ai4sweng-backbone.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/backbone" uri="../backbone/ai4sweng-backbone.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc1/2.0.1" uri="ai4sweng-uc1.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc1" uri="ai4sweng-uc1.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc2/2.0.1" uri="ai4sweng-uc2.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc2" uri="ai4sweng-uc2.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc3/5.0.1" uri="ai4sweng-uc3.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc3" uri="ai4sweng-uc3.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc4/2.0.1" uri="ai4sweng-uc4.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc4" uri="ai4sweng-uc4.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc5/2.0.1" uri="ai4sweng-uc5.ttl"/>
+    <uri name="http://ai4sweng.eu/ontology/uc5" uri="ai4sweng-uc5.ttl"/>
+</catalog>

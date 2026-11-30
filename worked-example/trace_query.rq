@@ -1,0 +1,7 @@
+PREFIX bb:<http://ai4sweng.eu/ontology/backbone#> PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?reqid ?concept ?parent ?kio ?ac ?test WHERE {
+  ?r bb:id "NFR-UC4-01" ; bb:id ?reqid .
+  ?concept bb:tracesToDirect ?r ; rdfs:subClassOf ?parent .
+  ?r bb:implementedBy ?kio .
+  OPTIONAL { ?r bb:verifiedBy ?ac }
+  OPTIONAL { ?kio bb:validatedBy ?test } }

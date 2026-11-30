@@ -1,0 +1,147 @@
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://ai4sweng.eu/ontology/alignment> a owl:Ontology ;
+    rdfs:label "AI4SWEng proposed backbone anchors for orphan thematic classes (for review)"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Proposed rdfs:subClassOf axioms anchoring thematic classes that have no backbone ancestor in the use-case modules. Not normative until accepted by the use-case owners; accepted axioms should then move into the use-case module."@en,
+        "v0.2.0: adds two non-orphan proposals for UC3 (AreaBudget and PowerConstraint under bb:ResourceConstraint, per FR-UC3-09) and updates imports."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/uc1/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc2/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc3/5.0.1>,
+        <http://ai4sweng.eu/ontology/uc4/2.0.1>,
+        <http://ai4sweng.eu/ontology/uc5/2.0.1> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/alignment/0.1.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/alignment/0.2.0> ;
+    owl:versionInfo "0.2.0" .
+
+<http://ai4sweng.eu/ontology/uc1#Codebase> rdfs:comment "Proposed anchor: as uc5/uc3 codebases; carries requirements"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc1#CompanyGuideline> rdfs:comment "Proposed anchor: normative document; siblings QualityAssurancePolicy and EnergyEfficientCodingPractice are Specifications"@en ;
+    rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc1#DevelopmentIssue> rdfs:comment "Proposed anchor: an issue specifies a development task (FR-UC1-11)"@en ;
+    rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc1#SoftwareModule> rdfs:comment "Proposed anchor: same parent as in UC2 and UC4"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc1#TestSuite> rdfs:comment "Proposed anchor: aggregate of validation tests"@en ;
+    rdfs:subClassOf bb:ValidationTest .
+
+<http://ai4sweng.eu/ontology/uc2#AccessControlPolicy> rdfs:comment "Proposed anchor: RBAC policy (FR-UC2-01)"@en ;
+    rdfs:subClassOf bb:SecuritySpecification .
+
+<http://ai4sweng.eu/ontology/uc2#AuditTrail> rdfs:comment "Proposed anchor: evidence log (NFR-UC2-03)"@en ;
+    rdfs:subClassOf bb:VerificationArtifact .
+
+<http://ai4sweng.eu/ontology/uc2#DistributionChannel> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc2#LLMModel> rdfs:comment "Proposed anchor: model used by the platform"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc2#RegulatoryStandard> rdfs:comment "Proposed anchor: normative source from which RegulatoryConstraints are drawn"@en ;
+    rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc2#ReportGuideline> rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc2#ReportTemplate> rdfs:comment "Proposed anchor: UC2 already has TemplateSpecification ⊑ Specification"@en ;
+    rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc2#SecureStorage> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc3#AcceptanceCriteria> rdfs:comment "Proposed anchor: FR-UC3-09 calls them \"acceptance constraints\""@en ;
+    rdfs:subClassOf bb:Constraint .
+
+<http://ai4sweng.eu/ontology/uc3#AreaBudget> rdfs:comment "Proposed (v0.2.0): FR-UC3-09 lists maximum LUT/FF/DSP/BRAM/URAM usage as acceptance constraints; these are resource budgets. Keeps uc3:DesignConstraint as second parent."@en ;
+    rdfs:subClassOf bb:ResourceConstraint .
+
+<http://ai4sweng.eu/ontology/uc3#BuildScriptTemplate> rdfs:comment "Proposed anchor: template = specification of the build script"@en ;
+    rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc3#CompilationResult> rdfs:comment "Proposed anchor: siblings TimingReport, ResourceUsageReport are VerificationArtifacts"@en ;
+    rdfs:subClassOf bb:VerificationArtifact .
+
+<http://ai4sweng.eu/ontology/uc3#CompiledHLSProject> rdfs:comment "Proposed anchor: deliverable of UC3"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc3#GuidelineDocument> rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc3#HLSProjectCodebase> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc3#PowerConstraint> rdfs:comment "Proposed (v0.2.0): FR-UC3-09 \"minimize estimated power\"; power is a resource budget. Keeps uc3:DesignConstraint as second parent."@en ;
+    rdfs:subClassOf bb:ResourceConstraint .
+
+<http://ai4sweng.eu/ontology/uc4#BMS> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#DeploymentConfiguration> rdfs:comment "Proposed anchor: configuration of a device"@en ;
+    rdfs:subClassOf bb:SystemSpecification .
+
+<http://ai4sweng.eu/ontology/uc4#DifferentialPrivacyMechanism> rdfs:comment "Proposed anchor: privacy mechanism component (CR-KIO10-06)"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#DynamicSlicingEngine> rdfs:comment "Proposed anchor: KIO2 tool"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#HyperparameterConfiguration> rdfs:subClassOf bb:ModelSpecification .
+
+<http://ai4sweng.eu/ontology/uc4#KnowledgeGraph> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#MLModel> rdfs:comment "Proposed anchor: deployable model component"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#MLPipeline> rdfs:comment "Proposed anchor: software pipeline"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#ModelArtifact> rdfs:comment "Proposed anchor: deployedOn TinyMLDevice"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#OnDeviceRuntime> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#PerformanceMetric> rdfs:comment "Proposed anchor: measured evidence (accuracy, latency)"@en ;
+    rdfs:subClassOf bb:VerificationArtifact .
+
+<http://ai4sweng.eu/ontology/uc4#ReverseExecutionEngine> rdfs:comment "Proposed anchor: KIO2 tool"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#SecureAggregationMechanism> rdfs:comment "Proposed anchor: as DifferentialPrivacyMechanism"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#SelfAdaptiveController> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc4#Sensor> rdfs:comment "Proposed anchor: hardware component"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc5#AcceptanceCriteria> rdfs:comment "Proposed anchor: as UC3 AcceptanceCriteria"@en ;
+    rdfs:subClassOf bb:Constraint .
+
+<http://ai4sweng.eu/ontology/uc5#CICDPipeline> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc5#Codebase> rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc5#DataRequestPlan> rdfs:comment "Proposed anchor: query plan"@en ;
+    rdfs:subClassOf bb:DataSpecification .
+
+<http://ai4sweng.eu/ontology/uc5#DatasetRequirement> rdfs:comment "Proposed anchor: identified data need (FR-UC5-07); name collides with bb:Requirement"@en ;
+    rdfs:subClassOf bb:DataSpecification .
+
+<http://ai4sweng.eu/ontology/uc5#EnergyManagementSystem> rdfs:comment "Proposed anchor: deployment target"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc5#FilteringCriterion> rdfs:subClassOf bb:Constraint .
+
+<http://ai4sweng.eu/ontology/uc5#ModuleArchitecture> rdfs:subClassOf bb:SystemSpecification .
+
+<http://ai4sweng.eu/ontology/uc5#PredictiveModel> rdfs:comment "Proposed anchor: as UC4 MLModel"@en ;
+    rdfs:subClassOf bb:SystemComponent .
+
+<http://ai4sweng.eu/ontology/uc5#TaskList> rdfs:subClassOf bb:Specification .
+
+<http://ai4sweng.eu/ontology/uc5#TestSuite> rdfs:subClassOf bb:ValidationTest .
+
+<http://ai4sweng.eu/ontology/uc5#UserStory> rdfs:comment "Proposed anchor: requirement statement in user-story form"@en ;
+    rdfs:subClassOf bb:Specification .
+

@@ -1,0 +1,153 @@
+@prefix bb: <http://ai4sweng.eu/ontology/backbone#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix kio: <http://ai4sweng.eu/kio#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix req: <http://ai4sweng.eu/requirements#> .
+@prefix spec: <http://ai4sweng.eu/specifications#> .
+@prefix uc4: <http://ai4sweng.eu/ontology/uc4#> .
+@prefix ver: <http://ai4sweng.eu/verification#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uc4:DifferentialPrivacyMechanism bb:tracesToDirect req:CR-KIO10-06 .
+
+uc4:NoRawDataSharingConstraint bb:tracesToDirect req:CR-KIO10-06,
+        req:NFR-KIO10-01 .
+
+uc4:SecureAggregationMechanism bb:tracesToDirect req:CR-KIO10-06 .
+
+<http://ai4sweng.eu/ontology/worked-example> a owl:Ontology ;
+    rdfs:label "AI4SWEng worked example: NFR-UC4-01 -> NoRawDataSharingConstraint -> KIO10/KIO12 -> acceptance test"@en ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    rdfs:comment "v1.1.0: checked the UC4 specifications (UC-UC4-01..03) for a test of NFR-UC4-01. None contains one; TC-NFR-UC4-01 stays proposed, and its set-up now follows UC-UC4-03 (Flower federated rounds, KIO11 reliability/fuzz testing, KIO12 anomaly detection)."@en,
+        "v1.1.1: the proposed TC-NFR-UC4-01 is replaced by the real acceptance test TC-UC4-NFR01-A01 (covers AC1, linked to KIO10 by bb:validatedBy). AC2 (reconstruction resistance) is kept as a separate proposed test, PROP-NFR-UC4-01-AC2, which is deliberately not linked by bb:validatedBy."@en ;
+    owl:imports <http://ai4sweng.eu/ontology/requirements/1.1.0> ;
+    owl:priorVersion <http://ai4sweng.eu/ontology/worked-example/1.1.0> ;
+    owl:versionIRI <http://ai4sweng.eu/ontology/worked-example/1.1.1> ;
+    owl:versionInfo "1.1.1" .
+
+req:FR-UC4-03 bb:refinesRequirement req:NFR-UC4-01 ;
+    bb:verifiedBy ver:AC-FR-UC4-03 .
+
+ver:PROP-NFR-UC4-01-AC2 a bb:ValidationTest,
+        owl:NamedIndividual ;
+    rdfs:label "PROPOSED: model updates resist reconstruction (gradient inversion)"@en ;
+    bb:id "PROP-NFR-UC4-01-AC2" ;
+    bb:name "PROPOSED: model updates resist reconstruction (gradient inversion)" ;
+    ver:coversCriterion ver:AC-NFR-UC4-01 ;
+    ver:evidence "Attack report, stored with the federated learning logs" ;
+    ver:linkedRequirement req:CR-KIO10-06,
+        req:NFR-UC4-01 ;
+    ver:linkedScenario spec:UC-UC4-03 ;
+    ver:passThreshold "Reconstruction error above a threshold to be agreed with the UC4 owner" ;
+    ver:precondition "Model updates captured from Flower federated rounds (UC-UC4-03 step 4)" ;
+    ver:previousId "TC-NFR-UC4-01, step 2" ;
+    ver:testStatus "Proposed (not in the test-case register)" ;
+    ver:testStep "1. Capture the model updates sent by each node during N federated rounds",
+        "2. Run a gradient-inversion attack on the captured updates",
+        "3. Measure reconstruction error against the original sensor samples" ;
+    ver:testType "Proposed; security, objective assertion" ;
+    rdfs:comment "PROPOSED, not an agreed test. Covers AC2 of AC-NFR-UC4-01 (reconstruction from updates fails); CR-KIO10-06 names gradient inversion and membership inference as the threats. Deliberately not linked with bb:validatedBy, so trace_query.rq does not return it."@en .
+
+ver:coversCriterion a owl:AnnotationProperty ;
+    rdfs:comment "Acceptance criterion (verification artefact and item) that the test case covers."@en .
+
+ver:evidence a owl:AnnotationProperty ;
+    rdfs:comment "Evidence the test case produces."@en .
+
+ver:linkedRequirement a owl:AnnotationProperty ;
+    rdfs:comment "Requirement a test case is linked to (annotation; no logical effect)."@en .
+
+ver:linkedScenario a owl:AnnotationProperty ;
+    rdfs:comment "Use-case specification or scenario a test case is linked to."@en .
+
+ver:linkedTask a owl:AnnotationProperty ;
+    rdfs:comment "Scenario or requirement task ID, as given in the test-case record."@en .
+
+ver:passThreshold a owl:AnnotationProperty ;
+    rdfs:comment "Pass threshold of the test case."@en .
+
+ver:precondition a owl:AnnotationProperty ;
+    rdfs:comment "Precondition of the test case."@en .
+
+ver:previousId a owl:AnnotationProperty ;
+    rdfs:comment "Earlier identifier of the same test case."@en .
+
+ver:readiness a owl:AnnotationProperty ;
+    rdfs:comment "Readiness state and blocking condition."@en .
+
+ver:testStatus a owl:AnnotationProperty ;
+    rdfs:comment "Execution status of the test case."@en .
+
+ver:testStep a owl:AnnotationProperty ;
+    rdfs:comment "Step of the test case (one value per step, prefixed with its number)."@en .
+
+ver:testType a owl:AnnotationProperty ;
+    rdfs:comment "Test type, level and assertion mode."@en .
+
+req:NFR-KIO10-01 a bb:NonFunctionalRequirement,
+        bb:PrivacyRequirement,
+        owl:NamedIndividual ;
+    bb:id "NFR-KIO10-01" ;
+    bb:implementedBy kio:KIO10 ;
+    bb:name "Enforce on-device data processing with active safeguards" ;
+    bb:priority "High" ;
+    bb:refinesRequirement req:NFR-UC4-01 ;
+    rdfs:comment "Merged into NFR-UC4-01 in GitHub on 2026-11-20 (project TODO); kept here as the KIO-side statement."@en .
+
+ver:AC-FR-UC4-03 a bb:VerificationArtifact,
+        owl:NamedIndividual ;
+    bb:description "Configuration generated. Simulated vehicles train -> send updates -> global model improves. KIO12 confirms zero raw data." ;
+    bb:id "AC-FR-UC4-03" ;
+    bb:name "Acceptance criteria of FR-UC4-03 (GitHub AI4SWENG-UC4#7)" ;
+    rdfs:seeAlso <https://github.com/ai4sweng/AI4SWENG-UC4/issues/7> .
+
+ver:TC-UC4-NFR01-A01 a bb:ValidationTest,
+        owl:NamedIndividual ;
+    rdfs:label "No raw battery data leaves devices or federated clients during the acceptance run"@en ;
+    bb:id "TC-UC4-NFR01-A01" ;
+    bb:name "No raw battery data leaves devices or federated clients during the acceptance run" ;
+    ver:coversCriterion ver:AC-NFR-UC4-01 ;
+    ver:evidence "Inspection log" ;
+    ver:linkedRequirement req:NFR-UC4-01 ;
+    ver:linkedScenario spec:UC-UC4-03 ;
+    ver:linkedTask "NFR-UC4-01-T01",
+        "UC-UC4-03-S07",
+        "UC-UC4-03-S07-T01" ;
+    ver:passThreshold "Outbound traffic holds predictions, flags and updates only" ;
+    ver:precondition "Outbound inspection active on the bench and the federated simulation" ;
+    ver:previousId "ACC-TC-04" ;
+    ver:readiness "BLOCKED: UC4 leader to agree parameters P7 and P8" ;
+    ver:testStatus "Not Run" ;
+    ver:testStep "1. Run the acceptance journeys",
+        "2. Inspect all outbound traffic",
+        "3. The data privacy specialist records the verdict" ;
+    ver:testType "HIL, acceptance level, objective security, manual assertion" ;
+    rdfs:comment "Covers AC1 of AC-NFR-UC4-01 only (no raw samples leave). AC2 (reconstruction from updates fails) is not covered; see PROP-NFR-UC4-01-AC2. Replaces the proposed TC-NFR-UC4-01 (worked example 1.0.0-1.1.0). Scenario UC-UC4-03-S07 and its task IDs are taken from the test-case record; the specification export does not number scenarios, so they are kept as literals and the link goes to spec:UC-UC4-03."@en ;
+    rdfs:seeAlso <https://github.com/ai4sweng/AI4SWENG-UC4/issues/10> .
+
+kio:KIO10 bb:validatedBy ver:TC-UC4-NFR01-A01 .
+
+ver:AC-NFR-UC4-01 a bb:VerificationArtifact,
+        owl:NamedIndividual ;
+    bb:description "AC1: Sustained operation -> no raw samples. AC2: Reconstruction from updates fails." ;
+    bb:id "AC-NFR-UC4-01" ;
+    bb:name "Acceptance criteria of NFR-UC4-01 (GitHub AI4SWENG-UC4#10)" ;
+    rdfs:seeAlso <https://github.com/ai4sweng/AI4SWENG-UC4/issues/10> .
+
+req:CR-KIO10-06 a bb:NonFunctionalRequirement,
+        bb:PrivacyRequirement,
+        owl:NamedIndividual ;
+    bb:id "CR-KIO10-06" ;
+    bb:implementedBy kio:KIO10 ;
+    bb:name "Privacy-preserving federated aggregation service" ;
+    bb:priority "High" ;
+    bb:refinesRequirement req:NFR-UC4-01 ;
+    rdfs:comment "Added by the D9.1 compliance review: gradient clipping, calibrated noise under a bounded privacy budget, secure aggregation; only gradient updates traverse the channel and no raw sensor values leave the device."@en .
+
+req:NFR-UC4-01 bb:implementedBy kio:KIO10,
+        kio:KIO12 ;
+    bb:verifiedBy ver:AC-NFR-UC4-01 .
+
